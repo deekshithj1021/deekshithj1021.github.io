@@ -323,6 +323,8 @@ dialog#case::backdrop { background: rgba(27, 31, 35, 0.55); }
 .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-top: 1.5rem; }
 .case-grid h3 { font-family: var(--cond); font-weight: 600; font-size: 1.2rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); margin-bottom: 0.5rem; }
 .case-grid p { font-size: 1rem; }
+.stages-h { font-family: var(--cond); font-weight: 600; font-size: 1.2rem; margin: 1.75rem 0 0.75rem; }
+dialog .step-detail { min-height: 10rem; }
 .case-foot { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .case-foot .chipset { margin-top: 0; }
 
@@ -330,7 +332,16 @@ dialog#case::backdrop { background: rgba(27, 31, 35, 0.55); }
 .spec { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1.5px solid var(--ink); }
 .spec th, .spec td { text-align: left; vertical-align: top; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); }
 .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
-.spec th { width: 12rem; font-weight: 600; border-right: 1px solid var(--line); background: var(--paper); }
+.spec th { width: 11rem; font-weight: 600; border-right: 1px solid var(--line); background: var(--paper); }
+.spec thead th { font-size: 0.8125rem; color: var(--steel); border-bottom: 1.5px solid var(--ink); width: auto; }
+.spec thead th:first-child { width: 11rem; }
+.spec td.used { width: 15rem; border-left: 1px solid var(--line); }
+.proof {
+  display: inline-block; margin: 0 0.35rem 0.35rem 0;
+  background: var(--sheet); border: 1.5px solid var(--ink); padding: 0.1rem 0.55rem;
+  font-size: 0.875rem; font-weight: 600; text-align: left;
+}
+.proof:hover { background: var(--mark); }
 .contact-lede { font-size: 1.25rem; max-width: 36rem; line-height: 1.45; }
 .contact-list { list-style: none; margin-top: 1.5rem; border: 1.5px solid var(--ink); background: var(--sheet); max-width: 36rem; }
 .contact-list li { display: grid; grid-template-columns: 7rem 1fr; border-bottom: 1px solid var(--line); }
@@ -401,6 +412,10 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--steel);
   .tb-photo { display: none; }
   .spec th { width: auto; display: block; border-right: 0; border-bottom: 0; padding-bottom: 0.2rem; }
   .spec td { display: block; padding-top: 0.2rem; }
+  .spec thead { display: none; }
+  .spec td.used { width: auto; border-left: 0; padding-bottom: 0.9rem; }
+  .spec tr { display: block; border-bottom: 1px solid var(--line); }
+  .spec tr th, .spec tr td { border-bottom: 0; }
   .contact-list li { grid-template-columns: 5.5rem 1fr; }
   .case-head { padding: 1rem; }
   .case-body { padding: 1rem 1rem 1.25rem; }
@@ -436,8 +451,8 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--steel);
   <div class="bar-in">
     <a class="mark-name" href="#ask">Deekshith Jagadeesh</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#skills" data-i18n="nav_skills">Skills</a>
       <a href="#work" data-i18n="nav_work">Work</a>
-      <a href="#bearingbot" data-i18n="nav_bb">BearingBot</a>
       <a href="#thesis" data-i18n="nav_thesis">Thesis</a>
       <a href="#projects" data-i18n="nav_projects">Projects</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -454,13 +469,12 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--steel);
 
 <nav class="rail" aria-label="Zones" id="rail">
   <a href="#ask" data-zone="ask">A</a>
-  <a href="#work" data-zone="work">B</a>
-  <a href="#bearingbot" data-zone="bearingbot">C</a>
+  <a href="#skills" data-zone="skills">B</a>
+  <a href="#work" data-zone="work">C</a>
   <a href="#thesis" data-zone="thesis">D</a>
   <a href="#projects" data-zone="projects">E</a>
   <a href="#education" data-zone="education">F</a>
-  <a href="#skills" data-zone="skills">G</a>
-  <a href="#contact" data-zone="contact">H</a>
+  <a href="#contact" data-zone="contact">G</a>
 </nav>
 
 <main class="sheet" id="main">
@@ -501,27 +515,19 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--steel);
     </div>
   </section>
 
-  <!-- B: Work -->
-  <section class="block" id="work" aria-labelledby="h-work">
+  <!-- B: Skills -->
+  <section class="block" id="skills" aria-labelledby="h-skills">
     <div class="wrap">
-      <header class="sec-head"><span class="zone-tag">B</span><h2 id="h-work" data-i18n="h_work">Work</h2></header>
-      <div class="sec-body" id="workList"></div>
+      <header class="sec-head"><span class="zone-tag">B</span><h2 id="h-skills" data-i18n="h_skills">Skills</h2><p data-i18n="skills_intro"></p></header>
+      <div class="sec-body"><table class="spec" id="skillTable"></table></div>
     </div>
   </section>
 
-  <!-- C: BearingBot -->
-  <section class="block" id="bearingbot" aria-labelledby="h-bb">
+  <!-- C: Work -->
+  <section class="block" id="work" aria-labelledby="h-work">
     <div class="wrap">
-      <header class="sec-head"><span class="zone-tag">C</span><h2 id="h-bb" data-i18n="h_bb">How BearingBot works</h2><p data-i18n="bb_intro"></p></header>
-      <div class="sec-body">
-        <ol class="steps" id="steps"></ol>
-        <div class="step-detail" id="stepDetail" aria-live="polite"></div>
-        <div class="step-nav">
-          <button type="button" id="stepPrev" data-i18n="prev">Previous step</button>
-          <span class="count" id="stepCount"></span>
-          <button type="button" id="stepNext" data-i18n="next">Next step</button>
-        </div>
-      </div>
+      <header class="sec-head"><span class="zone-tag">C</span><h2 id="h-work" data-i18n="h_work">Work</h2></header>
+      <div class="sec-body" id="workList"></div>
     </div>
   </section>
 
@@ -551,18 +557,10 @@ footer .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--steel);
     </div>
   </section>
 
-  <!-- G: Skills -->
-  <section class="block" id="skills" aria-labelledby="h-skills">
-    <div class="wrap">
-      <header class="sec-head"><span class="zone-tag">G</span><h2 id="h-skills" data-i18n="h_skills">Skills</h2></header>
-      <div class="sec-body"><table class="spec" id="skillTable"></table></div>
-    </div>
-  </section>
-
-  <!-- H: Contact -->
+  <!-- G: Contact -->
   <section class="block" id="contact" aria-labelledby="h-contact">
     <div class="wrap">
-      <header class="sec-head"><span class="zone-tag">H</span><h2 id="h-contact" data-i18n="h_contact">Contact</h2></header>
+      <header class="sec-head"><span class="zone-tag">G</span><h2 id="h-contact" data-i18n="h_contact">Contact</h2></header>
       <div class="sec-body">
         <p class="contact-lede" data-i18n="contact_lede"></p>
         <ul class="contact-list">
@@ -594,7 +592,7 @@ const AVAILABLE = { en: "June 2027", de: "Juni 2027" };
 
 const STR = {
   en: {
-    nav_work: "Work", nav_bb: "BearingBot", nav_thesis: "Thesis", nav_projects: "Projects", nav_contact: "Contact",
+    nav_skills: "Skills", nav_work: "Work", nav_bb: "BearingBot", nav_thesis: "Thesis", nav_projects: "Projects", nav_contact: "Contact",
     cv: "CV (PDF)",
     role: "Applied AI & LLM Engineer",
     lede: "I build LLM systems that answer from real documents and show where every answer came from.",
@@ -612,7 +610,10 @@ const STR = {
     h_edu: "Education", h_skills: "Skills", h_contact: "Contact",
     bb_intro: "My production RAG assistant at Bearings GmbH, in six stages. Select a stage or step through it.",
     prev: "Previous step", next: "Next step", step_of: "Stage {i} of {n}",
-    see_bb: "See how BearingBot works",
+    see_bb: "BearingBot case study",
+    stages: "How it works, in six stages",
+    skills_intro: "Each skill links to the work where I used it.",
+    col_area: "Area", col_tools: "Tools and methods", col_used: "Used in",
     projects_intro: "A parts list of selected projects. Open any row for the full case study.",
     col_pos: "Pos.", col_proj: "Project", col_stack: "Built with", col_res: "Result", col_case: "Case study",
     open_case: "Case study", close: "Close",
@@ -631,7 +632,7 @@ const STR = {
     ]
   },
   de: {
-    nav_work: "Erfahrung", nav_bb: "BearingBot", nav_thesis: "Masterarbeit", nav_projects: "Projekte", nav_contact: "Kontakt",
+    nav_skills: "Kenntnisse", nav_work: "Erfahrung", nav_bb: "BearingBot", nav_thesis: "Masterarbeit", nav_projects: "Projekte", nav_contact: "Kontakt",
     cv: "Lebenslauf",
     role: "Applied AI & LLM Engineer",
     lede: "Ich entwickle LLM-Systeme, die aus echten Dokumenten antworten und zu jeder Antwort die Quelle zeigen.",
@@ -649,7 +650,10 @@ const STR = {
     h_edu: "Ausbildung", h_skills: "Kenntnisse", h_contact: "Kontakt",
     bb_intro: "Mein produktiver RAG-Assistent bei der Bearings GmbH, in sechs Stufen. Wählen Sie eine Stufe oder gehen Sie sie der Reihe nach durch.",
     prev: "Vorherige Stufe", next: "Nächste Stufe", step_of: "Stufe {i} von {n}",
-    see_bb: "So funktioniert BearingBot",
+    see_bb: "Fallstudie BearingBot",
+    stages: "So funktioniert es, in sechs Stufen",
+    skills_intro: "Jede Kenntnis verlinkt auf die Arbeit, in der ich sie eingesetzt habe.",
+    col_area: "Bereich", col_tools: "Werkzeuge und Methoden", col_used: "Eingesetzt in",
     projects_intro: "Eine Stückliste ausgewählter Projekte. Öffnen Sie eine Zeile für die vollständige Fallstudie.",
     col_pos: "Pos.", col_proj: "Projekt", col_stack: "Technik", col_res: "Ergebnis", col_case: "Fallstudie",
     open_case: "Fallstudie", close: "Schließen",
@@ -804,6 +808,22 @@ const THESIS = {
 
 const PROJECTS = [
   {
+    id: "bearingbot", name: { en: "BearingBot", de: "BearingBot" },
+    sub: { en: "Production RAG assistant, Bearings GmbH, since 2026", de: "Produktiver RAG-Assistent, Bearings GmbH, seit 2026" },
+    stack: ["Qwen3", "ChromaDB", "FastAPI", "Streamlit", "Podman"],
+    res: { en: "In production: answers in German and English from hundreds of papers and videos, with citations", de: "Im Produktiveinsatz: Antworten auf Deutsch und Englisch aus Hunderten Artikeln und Videos, mit Quellen" },
+    problem: {
+      en: "Engineers at Bearings GmbH need answers from hundreds of technical papers and videos, in German and English, and they need to see where each answer comes from.",
+      de: "Die Ingenieure der Bearings GmbH brauchen Antworten aus Hunderten Fachartikeln und Videos, auf Deutsch und Englisch, und müssen sehen, woher jede Antwort stammt."
+    },
+    result: {
+      en: "Running in production on a Hetzner GPU server and on the university server. Answers cite their sources, images come only from cited papers, the model no longer invents ISO numbers, and video fits within limited GPU memory.",
+      de: "Im Produktivbetrieb auf einem Hetzner-GPU-Server und auf dem Hochschulserver. Antworten nennen ihre Quellen, Bilder stammen nur aus zitierten Artikeln, das Modell erfindet keine ISO-Nummern mehr, und Videos passen in den begrenzten GPU-Speicher."
+    },
+    role: { en: "Built and maintain the system as student research assistant at Bearings GmbH, since 04/2026.", de: "Entwicklung und Betrieb des Systems als wissenschaftliche Hilfskraft bei der Bearings GmbH, seit 04/2026." },
+    steps: true
+  },
+  {
     id: "ai4optics", name: { en: "AI4Optics", de: "AI4Optics" },
     sub: { en: "Research assistant for optical measurement, 2026", de: "Forschungsassistent für optische Messtechnik, 2026" },
     stack: ["Ollama", "ChromaDB", "PyMuPDF"],
@@ -938,11 +958,24 @@ const EDU = [
 ];
 
 const SKILLS = [
-  { k: { en: "LLMs and RAG", de: "LLMs und RAG" }, v: { en: "Agentic LLM systems, retrieval, prompt design, citation checking, Ollama, Qwen, embeddings, ChromaDB", de: "Agentische LLM-Systeme, Retrieval, Prompt-Design, Quellenprüfung, Ollama, Qwen, Embeddings, ChromaDB" } },
-  { k: { en: "Machine learning", de: "Machine Learning" }, v: { en: "PyTorch, TensorFlow, scikit-learn, CNNs, neural ODEs, VAEs, quantisation, Whisper, BLIP", de: "PyTorch, TensorFlow, scikit-learn, CNNs, Neural ODEs, VAEs, Quantisierung, Whisper, BLIP" } },
-  { k: { en: "Software", de: "Softwareentwicklung" }, v: { en: "Python, FastAPI, Flask, Django, REST APIs, PostgreSQL, MySQL, Streamlit, TypeScript, React, Java", de: "Python, FastAPI, Flask, Django, REST-APIs, PostgreSQL, MySQL, Streamlit, TypeScript, React, Java" } },
-  { k: { en: "Operations", de: "Betrieb" }, v: { en: "Docker, Podman, Linux, GPU servers, HPC cluster, Git", de: "Docker, Podman, Linux, GPU-Server, HPC-Cluster, Git" } },
-  { k: { en: "Languages", de: "Sprachen" }, v: { en: "English C1 (IELTS), German B1", de: "Englisch C1 (IELTS), Deutsch B1" } }
+  { k: { en: "LLMs and RAG", de: "LLMs und RAG" },
+    v: { en: "Retrieval-augmented generation, agentic LLM systems, prompt design, citation and faithfulness checking, Ollama, Qwen, embeddings, ChromaDB", de: "Retrieval-Augmented Generation, agentische LLM-Systeme, Prompt-Design, Quellen- und Belegprüfung, Ollama, Qwen, Embeddings, ChromaDB" },
+    used: [["step:1", "BearingBot"], ["case:thesis", { en: "Thesis", de: "Masterarbeit" }], ["case:ai4optics", "AI4Optics"]] },
+  { k: { en: "Machine learning", de: "Machine Learning" },
+    v: { en: "PyTorch, TensorFlow, scikit-learn, CNNs, neural ODEs, metric learning, VAEs, pruning and INT8 quantisation", de: "PyTorch, TensorFlow, scikit-learn, CNNs, Neural ODEs, Metric Learning, VAEs, Pruning und INT8-Quantisierung" },
+    used: [["case:skybrief", "SKYBRIEF"], ["case:vision", { en: "Edge vision", de: "Edge-Vision" }], ["case:plantnet", "PlantNet"]] },
+  { k: { en: "Speech and vision", de: "Sprache und Bild" },
+    v: { en: "Whisper and faster-whisper (speech to text), Piper (text to speech), BLIP, OCR, MobileNet, Grad-CAM", de: "Whisper und faster-whisper (Spracherkennung), Piper (Sprachausgabe), BLIP, OCR, MobileNet, Grad-CAM" },
+    used: [["case:caritas", "AI Service Navigator"], ["case:dermo", "Dermo AI"], ["case:parkguard", "ParkGuard"]] },
+  { k: { en: "Software", de: "Softwareentwicklung" },
+    v: { en: "Python, FastAPI, Flask, Django, REST APIs, PostgreSQL, MySQL, Streamlit, TypeScript, React, Java", de: "Python, FastAPI, Flask, Django, REST-APIs, PostgreSQL, MySQL, Streamlit, TypeScript, React, Java" },
+    used: [["step:6", "BearingBot"], ["pacewisdom", "Pace Wisdom"], ["case:caritas", "AI Service Navigator"]] },
+  { k: { en: "Operations", de: "Betrieb" },
+    v: { en: "Docker, Podman, Linux, GPU servers (Hetzner), HPC cluster, Git", de: "Docker, Podman, Linux, GPU-Server (Hetzner), HPC-Cluster, Git" },
+    used: [["step:6", "BearingBot"], ["case:thesis", { en: "Thesis", de: "Masterarbeit" }]] },
+  { k: { en: "Languages", de: "Sprachen" },
+    v: { en: "English C1 (IELTS), German B1, improving", de: "Englisch C1 (IELTS), Deutsch B1, weiter im Ausbau" },
+    used: [["step:1", { en: "BearingBot (DE/EN)", de: "BearingBot (DE/EN)" }]] }
 ];
 
 /* The assistant's knowledge: short passages, each tied to the part of the page it comes from.
@@ -1104,13 +1137,14 @@ function renderWork() {
         '<div class="where">' + esc(L(w.where)) + "</div>" +
         '<ul class="pts">' + L(w.points).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
         chips(w.stack) +
-        (w.bb ? '<a class="more" href="#bearingbot">' + t("see_bb") + "</a>" : "") +
+        (w.bb ? '<button type="button" class="more-btn" data-case="bearingbot">' + t("see_bb") + "</button>" : "") +
       "</div></article>"
   ).join("");
 }
 
 let stepIdx = 0;
 function renderSteps() {
+  if (!$("#steps")) return;
   $("#steps").innerHTML = STEPS.map((s, i) =>
     '<li><button type="button" class="step" data-step="' + i + '" aria-pressed="' + (i === stepIdx) + '">' +
     '<span class="balloon">' + (i + 1) + '</span><span class="step-name">' + esc(L(s.name)) + "</span></button></li>"
@@ -1164,7 +1198,11 @@ function renderEdu() {
 }
 
 function renderSkills() {
-  $("#skillTable").innerHTML = "<tbody>" + SKILLS.map(s => '<tr><th scope="row">' + esc(L(s.k)) + "</th><td>" + esc(L(s.v)) + "</td></tr>").join("") + "</tbody>";
+  $("#skillTable").innerHTML =
+    "<thead><tr><th scope=\"col\">" + t("col_area") + "</th><th scope=\"col\">" + t("col_tools") + "</th><th scope=\"col\">" + t("col_used") + "</th></tr></thead><tbody>" +
+    SKILLS.map(s => '<tr><th scope="row">' + esc(L(s.k)) + "</th><td>" + esc(L(s.v)) + '</td><td class="used">' +
+      s.used.map(u => '<button type="button" class="proof" data-ref="' + u[0] + '">' + esc(L(u[1])) + "</button>").join("") +
+    "</td></tr>").join("") + "</tbody>";
 }
 
 function renderChips() {
@@ -1180,23 +1218,33 @@ function openCase(id) {
   const p = isThesis ? THESIS : PROJECTS.find(x => x.id === id);
   if (!p) return;
   const pos = isThesis ? "D" : String(PROJECTS.indexOf(p) + 1);
-  const flow = L(p.flow).map(n => '<span class="node">' + esc(n) + "</span>").join('<span class="arw" aria-hidden="true"></span>');
+  const flow = (p.flow ? L(p.flow) : []).map(n => '<span class="node">' + esc(n) + "</span>").join('<span class="arw" aria-hidden="true"></span>');
   dlg.innerHTML =
     '<div class="case-head"><span class="balloon big">' + pos + "</span><div>" +
       '<h2 id="case-title">' + esc(L(p.name)) + "</h2>" +
       '<p class="case-meta">' + esc(isThesis ? L(p.context) : L(p.sub)) + "</p></div>" +
       '<button type="button" class="x" data-close aria-label="' + t("close") + '">×</button></div>' +
     '<div class="case-body">' +
-      '<div class="flow" role="img" aria-label="' + esc(L(p.flow).join(", ")) + '">' + flow + "</div>" +
-      '<div class="case-grid">' +
-        "<section><h3>" + t("c_problem") + "</h3><p>" + esc(L(p.problem)) + "</p></section>" +
-        "<section><h3>" + t("c_approach") + "</h3><p>" + esc(L(p.approach)) + "</p></section>" +
-        "<section><h3>" + t("c_result") + "</h3><p>" + esc(L(p.result)) + "</p></section>" +
-        "<section><h3>" + t("c_role") + "</h3><p>" + esc(L(p.role)) + "</p></section>" +
-      "</div>" +
+      (p.steps
+        ? '<div class="case-grid">' +
+            "<section><h3>" + t("c_problem") + "</h3><p>" + esc(L(p.problem)) + "</p></section>" +
+            "<section><h3>" + t("c_result") + "</h3><p>" + esc(L(p.result)) + "</p></section>" +
+          "</div>" +
+          '<h3 class="stages-h">' + t("c_approach") + ": " + t("stages") + "</h3>" +
+          '<ol class="steps" id="steps"></ol><div class="step-detail" id="stepDetail" aria-live="polite"></div>' +
+          '<div class="step-nav"><button type="button" id="stepPrev">' + t("prev") + '</button><span class="count" id="stepCount"></span><button type="button" id="stepNext">' + t("next") + "</button></div>" +
+          '<div class="case-grid"><section><h3>' + t("c_role") + "</h3><p>" + esc(L(p.role)) + "</p></section></div>"
+        : '<div class="flow" role="img" aria-label="' + esc(L(p.flow).join(", ")) + '">' + flow + "</div>" +
+          '<div class="case-grid">' +
+            "<section><h3>" + t("c_problem") + "</h3><p>" + esc(L(p.problem)) + "</p></section>" +
+            "<section><h3>" + t("c_approach") + "</h3><p>" + esc(L(p.approach)) + "</p></section>" +
+            "<section><h3>" + t("c_result") + "</h3><p>" + esc(L(p.result)) + "</p></section>" +
+            "<section><h3>" + t("c_role") + "</h3><p>" + esc(L(p.role)) + "</p></section>" +
+          "</div>") +
       '<div class="case-foot">' + chips(p.stack) + (p.link ? '<a href="' + p.link + '">' + t("code") + "</a>" : "") + "</div>" +
     "</div>";
   dlg.dataset.open = id;
+  if (p.steps) renderSteps();
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
 }
@@ -1214,8 +1262,8 @@ function flash(el) {
 function goRef(ref) {
   if (ref.indexOf("case:") === 0) { openCase(ref.slice(5)); return; }
   if (ref.indexOf("step:") === 0) {
-    selectStep(parseInt(ref.slice(5), 10) - 1);
-    $("#bearingbot").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    stepIdx = parseInt(ref.slice(5), 10) - 1;
+    openCase("bearingbot");
     flash($("#stepDetail"));
     return;
   }
@@ -1334,18 +1382,22 @@ $("#chips").addEventListener("click", e => {
   $("#q").value = q; answer(q, { lang });
 });
 $("#answer").addEventListener("click", e => { const b = e.target.closest("[data-ref]"); if (b) goRef(b.dataset.ref); });
+$("#skillTable").addEventListener("click", e => { const b = e.target.closest("[data-ref]"); if (b) goRef(b.dataset.ref); });
 
-$("#steps").addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) selectStep(+b.dataset.step); });
-$("#steps").addEventListener("keydown", e => {
+dlg.addEventListener("click", e => {
+  const b = e.target.closest("[data-step]"); if (b) { selectStep(+b.dataset.step); return; }
+  if (e.target.closest("#stepPrev")) selectStep(stepIdx - 1);
+  if (e.target.closest("#stepNext")) selectStep(stepIdx + 1);
+});
+dlg.addEventListener("keydown", e => {
+  if (!e.target.closest("#steps")) return;
   if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); selectStep(stepIdx + 1, true); }
   if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); selectStep(stepIdx - 1, true); }
 });
-$("#stepPrev").addEventListener("click", () => selectStep(stepIdx - 1));
-$("#stepNext").addEventListener("click", () => selectStep(stepIdx + 1));
 
 document.addEventListener("click", e => {
   const c = e.target.closest("[data-case]");
-  if (c && !dlg.contains(c)) openCase(c.dataset.case);
+  if (c && !dlg.contains(c)) { if (c.dataset.case === "bearingbot") stepIdx = 0; openCase(c.dataset.case); }
 });
 
 document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
@@ -1365,13 +1417,13 @@ function setLang(l) {
 }
 
 function renderAll() {
-  renderStatic(); renderTitleBlock(); renderWork(); renderSteps(); renderThesis();
+  renderStatic(); renderTitleBlock(); renderWork(); renderThesis();
   renderParts(); renderEdu(); renderSkills(); renderChips();
 }
 
 /* Highlight the current zone in the rail and the nav */
 (function () {
-  const ids = ["ask", "work", "bearingbot", "thesis", "projects", "education", "skills", "contact"];
+  const ids = ["ask", "skills", "work", "thesis", "projects", "education", "contact"];
   const links = Array.from(document.querySelectorAll(".rail a, .nav a"));
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
@@ -1383,6 +1435,21 @@ function renderAll() {
 })();
 
 renderAll();
+
+/* Direct links to a case study, e.g. deekshithj1021.github.io/#case-ai4optics */
+function openFromHash() {
+  if (location.hash === "#bearingbot") { history.replaceState(null, "", "#case-bearingbot"); }
+  const m = location.hash.match(/^#case-([a-z0-9]+)$/);
+  if (m && (m[1] === "thesis" || PROJECTS.some(p => p.id === m[1]))) {
+    const id = m[1];
+    const host = id === "thesis" ? document.getElementById("thesis") : document.getElementById("projects");
+    if (host) host.scrollIntoView({ behavior: "auto" });
+    openCase(id);
+  }
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+
 /* Answer the first question on load, so visitors see the assistant work straight away. */
 setTimeout(() => { answer(t("suggestions")[0], { lang }); }, reduced ? 0 : 900);
 </script>
