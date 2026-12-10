@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deekshith Jagadeesh – Applied AI &amp; LLM Engineer</title>
+<meta name="description" content="Deekshith Jagadeesh builds LLM and RAG systems that answer from real documents and cite their sources. Ask his CV a question, step through his production RAG system, and read the case studies.">
+<meta property="og:title" content="Deekshith Jagadeesh – Applied AI &amp; LLM Engineer">
+<meta property="og:description" content="LLM systems that answer from real documents and cite their sources. Ask my CV anything.">
+<meta property="og:image" content="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------
+   Tokens: drawing paper, ink, steel, one signal-yellow marker
+   ------------------------------------------------------------ */
+:root {
+  --paper: #F7F8F7;
+  --sheet: #FFFFFF;
+  --ink: #1B1F23;
+  --steel: #5D6770;
+  --line: #C9CFD4;
+  --grid: #E9ECEE;
+  --mark: #F2B705;
+  --mark-soft: #FCEBB0;
+
+  --sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+
+  --rail: 3.25rem;
+  --page: 74rem;
+  --measure: 40rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { background: var(--mark-soft); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--mark); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--ink); color: #fff; padding: 0.5rem 0.9rem; z-index: 50; }
+.skip:focus { left: 0.5rem; }
+
+/* ------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------ */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--sheet);
+  border-bottom: 1.5px solid var(--ink);
+}
+.bar-in {
+  max-width: calc(var(--page) + var(--rail)); margin: 0 auto;
+  height: 3.5rem; padding: 0 1.25rem;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+.mark-name { font-family: var(--cond); font-weight: 700; font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
+.mark-name:hover { background: none; }
+.nav { display: flex; gap: 1.25rem; margin-left: auto; font-size: 0.9688rem; }
+.nav a { text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { background: none; border-bottom-color: var(--mark); }
+.nav a.active { border-bottom-color: var(--ink); }
+.tools { display: flex; align-items: center; gap: 0.75rem; }
+.lang { display: flex; border: 1.5px solid var(--ink); }
+.lang button {
+  background: none; border: 0; padding: 0.2rem 0.55rem;
+  font-weight: 600; font-size: 0.875rem; min-width: 2.4rem;
+}
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.cv-btn {
+  text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+  background: var(--mark); border: 1.5px solid var(--ink); padding: 0.2rem 0.75rem; white-space: nowrap;
+}
+.cv-btn:hover { background: var(--ink); color: var(--mark); }
+
+/* ------------------------------------------------------------
+   Zone rail: sections are drawing zones A to H
+   ------------------------------------------------------------ */
+.rail {
+  position: fixed; left: 0; top: 3.5rem; bottom: 0; width: var(--rail);
+  border-right: 1.5px solid var(--ink); background: var(--sheet);
+  display: flex; flex-direction: column; z-index: 10;
+}
+.rail a {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  font-family: var(--cond); font-weight: 600; font-size: 1.05rem;
+  text-decoration: none; color: var(--steel);
+  border-bottom: 1px solid var(--line);
+}
+.rail a:last-child { border-bottom: 0; }
+.rail a:hover { background: var(--mark-soft); color: var(--ink); }
+.rail a.active { background: var(--ink); color: var(--mark); }
+
+.sheet { margin-left: var(--rail); overflow-x: clip; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 2rem; }
+
+/* ------------------------------------------------------------
+   Hero: drawing sheet with title block and the Ask console
+   ------------------------------------------------------------ */
+.hero {
+  border-bottom: 1.5px solid var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 3.5rem;
+  padding-top: 3.5rem; padding-bottom: 3.5rem; align-items: start;
+}
+.namebox { display: inline-block; max-width: 100%; }
+.name {
+  font-family: var(--cond); font-weight: 600;
+  font-size: clamp(2.9rem, 1.6rem + 5vw, 5.75rem);
+  line-height: 0.95; letter-spacing: -0.01em;
+}
+.name span { display: block; }
+.dim { position: relative; height: 1.9rem; margin-top: 0.55rem; }
+.dim .ln { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--ink); transform-origin: center; }
+.dim .tk { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); }
+.dim .tk.l { left: 0; } .dim .tk.r { right: 0; }
+.dim .ar { position: absolute; top: 50%; width: 0; height: 0; transform: translateY(-50%);
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.dim .ar.l { left: 1px; border-right: 11px solid var(--ink); }
+.dim .ar.r { right: 1px; border-left: 11px solid var(--ink); }
+.dim-label {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--paper); padding: 0 0.7rem; white-space: nowrap;
+  font-weight: 500; font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.15rem);
+}
+.lede { margin-top: 1.5rem; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.45; max-width: 36rem; }
+
+/* Ask console */
+.console {
+  margin-top: 2rem; background: var(--sheet);
+  border: 1.5px solid var(--ink); max-width: 46rem;
+}
+.console-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 1rem;
+  padding: 0.6rem 1rem; border-bottom: 1px solid var(--line);
+}
+.console-head label { font-family: var(--cond); font-weight: 600; font-size: 1.2rem; }
+.console-head span { font-size: 0.8125rem; color: var(--steel); }
+.console-row { display: flex; border-bottom: 1px solid var(--line); }
+.console-row input {
+  flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 1.0625rem;
+  padding: 0.8rem 1rem; color: var(--ink);
+}
+.console-row input::placeholder { color: #8A939B; }
+.console-row input:focus-visible { outline: none; box-shadow: inset 0 -3px 0 var(--mark); }
+.console-row button {
+  border: 0; border-left: 1.5px solid var(--ink); background: var(--ink); color: var(--sheet);
+  padding: 0 1.4rem; font-weight: 600;
+}
+.console-row button:hover { background: var(--mark); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
+.chips button {
+  background: var(--paper); border: 1px solid var(--line); padding: 0.2rem 0.65rem;
+  font-size: 0.875rem; text-align: left;
+}
+.chips button:hover { border-color: var(--ink); background: var(--mark-soft); }
+.answer { padding: 1rem 1rem 1.1rem; min-height: 9rem; }
+.ans-q { font-size: 0.875rem; color: var(--steel); margin-bottom: 0.4rem; }
+.ans-text { font-size: 1.0625rem; line-height: 1.6; max-width: var(--measure); }
+.ans-text p + p { margin-top: 0.6rem; }
+.cite {
+  border: 0; background: var(--mark); color: var(--ink);
+  font-size: 0.72em; font-weight: 600; line-height: 1;
+  padding: 0.12em 0.35em; margin-left: 0.15em; vertical-align: 0.35em;
+}
+.cite:hover { background: var(--ink); color: var(--mark); }
+.ans-src { list-style: none; margin-top: 0.9rem; border-top: 1px solid var(--line); padding-top: 0.6rem; font-size: 0.9063rem; }
+.ans-src li { display: flex; gap: 0.5rem; align-items: baseline; margin-top: 0.25rem; }
+.ans-src .n { font-weight: 600; min-width: 1.2rem; }
+.ans-src button { background: none; border: 0; text-align: left; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.ans-src button:hover { background: var(--mark-soft); }
+.ans-meta { margin-top: 0.7rem; font-size: 0.8125rem; color: var(--steel); }
+.wd { opacity: 0; transition: opacity 0.12s linear; }
+.wd.on { opacity: 1; }
+
+/* Title block (Schriftfeld) */
+.tb { background: var(--sheet); border: 1.5px solid var(--ink); font-size: 0.9375rem; }
+.tb-photo { border-bottom: 1px solid var(--ink); aspect-ratio: 1 / 1; overflow: hidden; background: var(--grid); }
+.tb-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(0.15) contrast(1.02); }
+.tb dl { display: grid; grid-template-columns: 6.5rem 1fr; }
+.tb dt, .tb dd { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line); }
+.tb dt { color: var(--steel); font-size: 0.8125rem; border-right: 1px solid var(--line); display: flex; align-items: center; }
+.tb dd { font-weight: 500; }
+.tb dd.hl { background: var(--mark-soft); }
+.tb-foot { display: flex; }
+.tb-foot a { flex: 1; text-align: center; padding: 0.6rem; text-decoration: none; font-weight: 600; }
+.tb-foot a + a { border-left: 1px solid var(--line); }
+.tb-foot a:first-child { background: var(--mark); }
+.tb-foot a:first-child:hover { background: var(--ink); color: var(--mark); }
+
+/* ------------------------------------------------------------
+   Sections
+   ------------------------------------------------------------ */
+.block { border-bottom: 1.5px solid var(--ink); }
+.block .wrap { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; padding-top: 4rem; padding-bottom: 4rem; }
+.sec-head { align-self: start; position: sticky; top: 5.5rem; }
+.zone-tag {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; border: 1.5px solid var(--ink);
+  font-family: var(--cond); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.75rem;
+}
+.sec-head h2 { font-family: var(--cond); font-weight: 600; font-size: 2.1rem; line-height: 1.05; }
+.sec-head p { margin-top: 0.75rem; color: var(--steel); font-size: 0.9688rem; max-width: 16rem; }
+.sec-body { min-width: 0; }
+
+/* Work entries */
+.entry { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.entry:first-child { border-top: 0; padding-top: 0.2rem; }
+.when { color: var(--steel); font-size: 0.9375rem; padding-top: 0.15rem; font-variant-numeric: tabular-nums; }
+.entry h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.3; }
+.where { color: var(--steel); font-size: 0.9375rem; margin-top: 0.1rem; }
+.entry ul.pts { margin-top: 0.7rem; padding-left: 1.1rem; max-width: var(--measure); }
+.entry ul.pts li { margin-top: 0.3rem; }
+.entry ul.pts li::marker { color: var(--steel); }
+.entry p.body { margin-top: 0.7rem; max-width: var(--measure); }
+.more { display: inline-block; margin-top: 0.8rem; font-weight: 600; }
+.more-btn { margin-top: 0.9rem; background: var(--sheet); border: 1.5px solid var(--ink); padding: 0.35rem 0.9rem; font-weight: 600; }
+.more-btn:hover { background: var(--mark); }
+
+.chipset { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin-top: 0.85rem; }
+.chipset li { font-size: 0.8125rem; border: 1px solid var(--line); background: var(--sheet); padding: 0.05rem 0.5rem; }
+
+/* Flash a cited source */
+.flash { animation: flash 2.2s ease-out; }
+@keyframes flash { 0%, 30% { background: var(--mark-soft); box-shadow: 0 0 0 0.75rem var(--mark-soft); } 100% { background: transparent; box-shadow: 0 0 0 0.75rem transparent; } }
+
+/* ------------------------------------------------------------
+   BearingBot walkthrough: an assembly of numbered stages
+   ------------------------------------------------------------ */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1.5px solid var(--ink); background: var(--sheet); }
+.steps li { position: relative; }
+.steps li + li { border-left: 1px solid var(--line); }
+.steps li + li::before {
+  content: ""; position: absolute; left: -6px; top: 1.6rem; z-index: 2;
+  border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 10px solid var(--ink);
+}
+.step {
+  width: 100%; height: 100%; background: none; border: 0;
+  padding: 1rem 0.75rem 1rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; text-align: left;
+}
+.step:hover { background: var(--mark-soft); }
+.step[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+.step[aria-pressed="true"] .balloon { background: var(--mark); color: var(--ink); border-color: var(--mark); }
+.step-name { font-weight: 600; line-height: 1.2; }
+.balloon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink);
+  font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums;
+}
+.balloon.big { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
+.step-detail { border: 1.5px solid var(--ink); border-top: 0; background: var(--sheet); padding: 1.4rem 1.5rem 1.5rem; min-height: 12rem; }
+.sd-head { display: flex; align-items: center; gap: 0.9rem; }
+.sd-head h3 { font-family: var(--cond); font-weight: 600; font-size: 1.6rem; }
+.step-detail p { margin-top: 0.8rem; max-width: 44rem; font-size: 1.0938rem; }
+.step-nav { display: flex; justify-content: space-between; margin-top: 0.75rem; gap: 1rem; }
+.step-nav button { background: var(--sheet); border: 1.5px solid var(--ink); padding: 0.35rem 0.9rem; font-weight: 600; }
+.step-nav button:hover:not(:disabled) { background: var(--mark); }
+.step-nav button:disabled { opacity: 0.35; cursor: default; }
+.step-nav .count { align-self: center; color: var(--steel); font-size: 0.9375rem; }
+
+/* ------------------------------------------------------------
+   Projects: a parts list (Stückliste)
+   ------------------------------------------------------------ */
+.parts { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1.5px solid var(--ink); }
+.parts th {
+  text-align: left; font-weight: 600; font-size: 0.8125rem; color: var(--steel);
+  padding: 0.55rem 0.75rem; border-bottom: 1.5px solid var(--ink); background: var(--paper);
+}
+.parts td { padding: 0.9rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.parts tr:last-child td { border-bottom: 0; }
+.parts tbody tr { cursor: pointer; }
+.parts tbody tr:hover td { background: var(--mark-soft); }
+.parts td.pos { width: 3.4rem; }
+.parts .pname { font-weight: 600; font-size: 1.0625rem; display: block; }
+.parts .psub { color: var(--steel); font-size: 0.875rem; display: block; }
+.parts td.stack { font-size: 0.9063rem; color: var(--ink); width: 22%; }
+.parts td.res { font-size: 0.9375rem; width: 30%; }
+.parts td.go { width: 8.5rem; text-align: right; }
+.open { background: var(--sheet); border: 1.5px solid var(--ink); padding: 0.25rem 0.7rem; font-weight: 600; font-size: 0.875rem; white-space: nowrap; }
+.open:hover { background: var(--mark); }
+
+/* Case study dialog */
+dialog#case {
+  border: 1.5px solid var(--ink); padding: 0; background: var(--sheet); color: var(--ink);
+  width: min(56rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem);
+  margin: auto;
+}
+dialog#case::backdrop { background: rgba(27, 31, 35, 0.55); }
+.case-head { display: flex; gap: 1rem; align-items: center; padding: 1.2rem 1.5rem; border-bottom: 1.5px solid var(--ink); position: sticky; top: 0; background: var(--sheet); z-index: 1; }
+.case-head h2 { font-family: var(--cond); font-weight: 600; font-size: 1.9rem; line-height: 1.05; }
+.case-meta { color: var(--steel); font-size: 0.9375rem; margin-top: 0.15rem; }
+.x { margin-left: auto; align-self: flex-start; background: none; border: 1.5px solid var(--ink); width: 2.2rem; height: 2.2rem; font-size: 1.25rem; line-height: 1; flex: none; }
+.x:hover { background: var(--mark); }
+.case-body { padding: 1.4rem 1.5rem 1.75rem; }
+.flow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0;
+  padding: 1rem; border: 1px solid var(--line);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px; background-color: var(--paper);
+}
+.flow .node { border: 1.5px solid var(--ink); background: var(--sheet); padding: 0.35rem 0.7rem; font-size: 0.9063rem; font-weight: 500; }
+.flow .node:last-child { background: var(--mark); }
+.flow .arw { width: 1.6rem; height: 1px; background: var(--ink); position: relative; margin: 0 0.15rem; }
+.flow .arw::after { content: ""; position: absolute; right: -1px; top: -4px; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; border-left: 8px solid var(--ink); }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-top: 1.5rem; }
+.case-grid h3 { font-family: var(--cond); font-weight: 600; font-size: 1.2rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); margin-bottom: 0.5rem; }
+.case-grid p { font-size: 1rem; }
+.case-foot { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.case-foot .chipset { margin-top: 0; }
+
+/* Skills, education, contact */
+.spec { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1.5px solid var(--ink); }
+.spec th, .spec td { text-align: left; vertical-align: top; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); }
+.spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+.spec th { width: 12rem; font-weight: 600; border-right: 1px solid var(--line); background: var(--paper); }
+.contact-lede { font-size: 1.25rem; max-width: 36rem; line-height: 1.45; }
+.contact-list { list-style: none; margin-top: 1.5rem; border: 1.5px solid var(--ink); background: var(--sheet); max-width: 36rem; }
+.contact-list li { display: grid; grid-template-columns: 7rem 1fr; border-bottom: 1px solid var(--line); }
+.contact-list li:last-child { border-bottom: 0; }
+.contact-list span { color: var(--steel); font-size: 0.875rem; padding: 0.7rem 0.9rem; border-right: 1px solid var(--line); display: flex; align-items: center; }
+.contact-list a { padding: 0.7rem 0.9rem; font-weight: 500; overflow-wrap: anywhere; }
+
+footer { margin-left: var(--rail); }
+footer .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--steel); font-size: 0.875rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* ------------------------------------------------------------
+   One orchestrated load moment: the dimension line draws, then the answer streams
+   ------------------------------------------------------------ */
+.js .dim .ln { animation: draw 0.7s cubic-bezier(.2,.7,.2,1) 0.1s both; }
+.js .dim .ar, .js .dim-label { animation: fade 0.3s ease 0.7s both; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+  .rail { display: none; }
+  .sheet, footer { margin-left: 0; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 2rem; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps li:nth-child(4) { border-left: 0; }
+  .steps li:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .steps li:nth-child(4)::before { display: none; }
+}
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .tools { margin-left: auto; }
+  .wrap { padding: 0 1.25rem; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 2.25rem; padding-bottom: 2.5rem; }
+  .tb { display: grid; grid-template-columns: 7.5rem 1fr; }
+  .tb-photo { border-bottom: 0; border-right: 1px solid var(--ink); aspect-ratio: auto; }
+  .tb dl { grid-template-columns: 5.6rem 1fr; }
+  .tb-foot { grid-column: 1 / -1; border-top: 1px solid var(--ink); }
+  .block .wrap { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.75rem; padding-bottom: 2.75rem; }
+  .sec-head { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.8rem; }
+  .zone-tag { margin-bottom: 0; }
+  .sec-head p { flex-basis: 100%; max-width: none; }
+  .case-grid { grid-template-columns: 1fr; }
+  .parts thead { display: none; }
+  .parts, .parts tbody, .parts tr, .parts td { display: block; width: auto !important; }
+  .parts tr { display: grid; grid-template-columns: 2.8rem 1fr; border-bottom: 1px solid var(--line); padding: 0.9rem 0.75rem; }
+  .parts tr:last-child { border-bottom: 0; }
+  .parts td { border: 0; padding: 0; grid-column: 2; }
+  .parts td.pos { grid-column: 1; grid-row: 1 / span 4; }
+  .parts td.stack { margin-top: 0.4rem; color: var(--steel); }
+  .parts td.res { margin-top: 0.25rem; }
+  .parts td.go { text-align: left; margin-top: 0.6rem; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .bar-in { padding: 0 0.9rem; gap: 0.75rem; }
+  .mark-name { font-size: 1.05rem; }
+  .cv-btn { padding: 0.15rem 0.55rem; }
+  .dim-label { font-size: 0.9rem; padding: 0 0.4rem; }
+  .entry { grid-template-columns: 1fr; gap: 0.3rem; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li:nth-child(n) { border-left: 0; border-top: 0; }
+  .steps li:nth-child(even) { border-left: 1px solid var(--line); }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .steps li::before { display: none; }
+  .tb { grid-template-columns: 1fr; }
+  .tb-photo { display: none; }
+  .spec th { width: auto; display: block; border-right: 0; border-bottom: 0; padding-bottom: 0.2rem; }
+  .spec td { display: block; padding-top: 0.2rem; }
+  .contact-list li { grid-template-columns: 5.5rem 1fr; }
+  .case-head { padding: 1rem; }
+  .case-body { padding: 1rem 1rem 1.25rem; }
+  .case-head h2 { font-size: 1.5rem; }
+  .step-nav .count { display: none; }
+  .step-nav button { white-space: nowrap; }
+  .flow { flex-direction: column; align-items: flex-start; }
+  .flow .arw { width: 1px; height: 1.1rem; margin: 0.1rem 0 0.1rem 1.2rem; }
+  .flow .arw::after { right: auto; top: auto; left: -4px; bottom: -1px; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; border-bottom: 0; border-top: 8px solid var(--ink); }
+}
+
+@media (max-width: 380px) {
+  .bar-in { gap: 0.5rem; padding: 0 0.6rem; }
+  .mark-name { font-size: 0.95rem; }
+  .tools { gap: 0.4rem; }
+  .lang button { min-width: 1.9rem; padding: 0.15rem 0.3rem; font-size: 0.8125rem; }
+  .cv-btn { font-size: 0.8125rem; padding: 0.15rem 0.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .dim .ln, .js .dim .ar, .js .dim-label { animation: none; }
+  .wd { opacity: 1; transition: none; }
+  .flash { animation: none; background: var(--mark-soft); }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark-name" href="#ask">Deekshith Jagadeesh</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#bearingbot" data-i18n="nav_bb">BearingBot</a>
+      <a href="#thesis" data-i18n="nav_thesis">Thesis</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language / Sprache">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+      </div>
+      <a class="cv-btn" href="Deekshith_Jagadeesh_CV.pdf" data-i18n="cv">CV</a>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Zones" id="rail">
+  <a href="#ask" data-zone="ask">A</a>
+  <a href="#work" data-zone="work">B</a>
+  <a href="#bearingbot" data-zone="bearingbot">C</a>
+  <a href="#thesis" data-zone="thesis">D</a>
+  <a href="#projects" data-zone="projects">E</a>
+  <a href="#education" data-zone="education">F</a>
+  <a href="#skills" data-zone="skills">G</a>
+  <a href="#contact" data-zone="contact">H</a>
+</nav>
+
+<main class="sheet" id="main">
+
+  <!-- A: Ask -->
+  <section class="hero" id="ask" aria-labelledby="hero-name">
+    <div class="wrap">
+      <div>
+        <div class="namebox">
+          <h1 class="name" id="hero-name"><span>Deekshith</span> <span>Jagadeesh</span></h1>
+          <div class="dim" aria-hidden="true">
+            <span class="ln"></span><span class="tk l"></span><span class="tk r"></span>
+            <span class="ar l"></span><span class="ar r"></span>
+            <span class="dim-label" data-i18n="role">Applied AI &amp; LLM Engineer</span>
+          </div>
+        </div>
+        <p class="lede" data-i18n="lede">I build LLM systems that answer from real documents and show where every answer came from.</p>
+
+        <div class="console">
+          <form id="askForm" autocomplete="off">
+            <div class="console-head">
+              <label for="q" data-i18n="ask_label">Ask my CV</label>
+              <span data-i18n="ask_tag">Runs in your browser</span>
+            </div>
+            <div class="console-row">
+              <input id="q" name="q" type="text" maxlength="200" data-i18n-ph="ask_ph" placeholder="Ask anything about my work">
+              <button type="submit" data-i18n="ask_btn">Ask</button>
+            </div>
+          </form>
+          <div class="chips" id="chips"></div>
+          <div class="answer" id="answer" aria-live="polite">
+            <noscript><p>This assistant needs JavaScript. Everything it knows is also on this page below.</p></noscript>
+          </div>
+        </div>
+      </div>
+
+      <aside class="tb" id="titleblock" aria-label="Quick facts"></aside>
+    </div>
+  </section>
+
+  <!-- B: Work -->
+  <section class="block" id="work" aria-labelledby="h-work">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">B</span><h2 id="h-work" data-i18n="h_work">Work</h2></header>
+      <div class="sec-body" id="workList"></div>
+    </div>
+  </section>
+
+  <!-- C: BearingBot -->
+  <section class="block" id="bearingbot" aria-labelledby="h-bb">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">C</span><h2 id="h-bb" data-i18n="h_bb">How BearingBot works</h2><p data-i18n="bb_intro"></p></header>
+      <div class="sec-body">
+        <ol class="steps" id="steps"></ol>
+        <div class="step-detail" id="stepDetail" aria-live="polite"></div>
+        <div class="step-nav">
+          <button type="button" id="stepPrev" data-i18n="prev">Previous step</button>
+          <span class="count" id="stepCount"></span>
+          <button type="button" id="stepNext" data-i18n="next">Next step</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D: Thesis -->
+  <section class="block" id="thesis" aria-labelledby="h-thesis">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">D</span><h2 id="h-thesis" data-i18n="h_thesis">Master's thesis</h2></header>
+      <div class="sec-body" id="thesisBody"></div>
+    </div>
+  </section>
+
+  <!-- E: Projects -->
+  <section class="block" id="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">E</span><h2 id="h-projects" data-i18n="h_projects">Projects</h2><p data-i18n="projects_intro"></p></header>
+      <div class="sec-body">
+        <table class="parts" id="parts"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- F: Education -->
+  <section class="block" id="education" aria-labelledby="h-edu">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">F</span><h2 id="h-edu" data-i18n="h_edu">Education</h2></header>
+      <div class="sec-body" id="eduList"></div>
+    </div>
+  </section>
+
+  <!-- G: Skills -->
+  <section class="block" id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">G</span><h2 id="h-skills" data-i18n="h_skills">Skills</h2></header>
+      <div class="sec-body"><table class="spec" id="skillTable"></table></div>
+    </div>
+  </section>
+
+  <!-- H: Contact -->
+  <section class="block" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <header class="sec-head"><span class="zone-tag">H</span><h2 id="h-contact" data-i18n="h_contact">Contact</h2></header>
+      <div class="sec-body">
+        <p class="contact-lede" data-i18n="contact_lede"></p>
+        <ul class="contact-list">
+          <li><span data-i18n="c_email">Email</span><a href="mailto:deekshith.jagadeesh.ai@gmail.com">deekshith.jagadeesh.ai@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/deekshith-jagadeesh-231953270/">Deekshith Jagadeesh</a></li>
+          <li><span>GitHub</span><a href="https://github.com/deekshithj1021">github.com/deekshithj1021</a></li>
+          <li><span data-i18n="c_cv">CV</span><a href="Deekshith_Jagadeesh_CV.pdf" data-i18n="c_cv_link">Download as PDF</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Deekshith Jagadeesh, Würzburg</span>
+    <span data-i18n="footer">Rev. 12/2026. A single HTML file on GitHub Pages.</span>
+  </div>
+</footer>
+
+<dialog id="case" aria-labelledby="case-title"></dialog>
+
+<script>
+/* =================================================================
+   CONTENT. Edit text here; every section and the assistant read from it.
+   ================================================================= */
+
+const AVAILABLE = { en: "June 2027", de: "Juni 2027" };
+
+const STR = {
+  en: {
+    nav_work: "Work", nav_bb: "BearingBot", nav_thesis: "Thesis", nav_projects: "Projects", nav_contact: "Contact",
+    cv: "CV (PDF)",
+    role: "Applied AI & LLM Engineer",
+    lede: "I build LLM systems that answer from real documents and show where every answer came from.",
+    ask_label: "Ask my CV", ask_tag: "Runs in your browser, with sources",
+    ask_ph: "Ask anything about my work", ask_btn: "Ask",
+    you_asked: "You asked:",
+    source: "Source", sources: "Sources",
+    meta: "{n} of {total} passages retrieved in {ms} ms, on your device. Nothing you type is sent anywhere.",
+    none: "I couldn't find that on this site. The quickest way to ask Deekshith directly is email: deekshith.jagadeesh.ai@gmail.com",
+    tb_name: "Name", tb_role: "Role", tb_base: "Based in", tb_avail: "Available", tb_lang: "Languages", tb_degree: "Degree", tb_rev: "Revision",
+    tb_base_v: "Würzburg, Germany", tb_avail_v: "Full-time from " + AVAILABLE.en, tb_lang_v: "English C1, German B1",
+    tb_degree_v: "M.Sc. Artificial Intelligence, THWS, 2027",
+    tb_cv: "Download CV", tb_mail: "Email me",
+    h_work: "Work", h_bb: "How BearingBot works", h_thesis: "Master's thesis", h_projects: "Projects",
+    h_edu: "Education", h_skills: "Skills", h_contact: "Contact",
+    bb_intro: "My production RAG assistant at Bearings GmbH, in six stages. Select a stage or step through it.",
+    prev: "Previous step", next: "Next step", step_of: "Stage {i} of {n}",
+    see_bb: "See how BearingBot works",
+    projects_intro: "A parts list of selected projects. Open any row for the full case study.",
+    col_pos: "Pos.", col_proj: "Project", col_stack: "Built with", col_res: "Result", col_case: "Case study",
+    open_case: "Case study", close: "Close",
+    c_problem: "Problem", c_approach: "Approach", c_result: "Result", c_role: "My part",
+    code: "Code on GitHub",
+    contact_lede: "I'm based in Würzburg and open to relocating within Germany or Europe. Email is the fastest way to reach me.",
+    c_email: "Email", c_cv: "CV", c_cv_link: "Download as PDF",
+    footer: "Rev. 12/2026. A single HTML file on GitHub Pages.",
+    suggestions: [
+      "What has he built in production?",
+      "Is he available for a full-time job?",
+      "Does he speak German?",
+      "What is his thesis about?",
+      "Does he have computer vision experience?",
+      "How do I contact him?"
+    ]
+  },
+  de: {
+    nav_work: "Erfahrung", nav_bb: "BearingBot", nav_thesis: "Masterarbeit", nav_projects: "Projekte", nav_contact: "Kontakt",
+    cv: "Lebenslauf",
+    role: "Applied AI & LLM Engineer",
+    lede: "Ich entwickle LLM-Systeme, die aus echten Dokumenten antworten und zu jeder Antwort die Quelle zeigen.",
+    ask_label: "Fragen Sie meinen Lebenslauf", ask_tag: "Läuft in Ihrem Browser, mit Quellen",
+    ask_ph: "Fragen Sie etwas zu meiner Arbeit", ask_btn: "Fragen",
+    you_asked: "Ihre Frage:",
+    source: "Quelle", sources: "Quellen",
+    meta: "{n} von {total} Passagen in {ms} ms auf Ihrem Gerät gefunden. Ihre Eingabe wird nirgendwohin gesendet.",
+    none: "Dazu habe ich auf dieser Seite nichts gefunden. Am schnellsten fragen Sie Deekshith direkt per E-Mail: deekshith.jagadeesh.ai@gmail.com",
+    tb_name: "Name", tb_role: "Rolle", tb_base: "Standort", tb_avail: "Verfügbar", tb_lang: "Sprachen", tb_degree: "Abschluss", tb_rev: "Stand",
+    tb_base_v: "Würzburg", tb_avail_v: "Vollzeit ab " + AVAILABLE.de, tb_lang_v: "Englisch C1, Deutsch B1",
+    tb_degree_v: "M.Sc. Artificial Intelligence, THWS, 2027",
+    tb_cv: "Lebenslauf laden", tb_mail: "E-Mail schreiben",
+    h_work: "Erfahrung", h_bb: "So funktioniert BearingBot", h_thesis: "Masterarbeit", h_projects: "Projekte",
+    h_edu: "Ausbildung", h_skills: "Kenntnisse", h_contact: "Kontakt",
+    bb_intro: "Mein produktiver RAG-Assistent bei der Bearings GmbH, in sechs Stufen. Wählen Sie eine Stufe oder gehen Sie sie der Reihe nach durch.",
+    prev: "Vorherige Stufe", next: "Nächste Stufe", step_of: "Stufe {i} von {n}",
+    see_bb: "So funktioniert BearingBot",
+    projects_intro: "Eine Stückliste ausgewählter Projekte. Öffnen Sie eine Zeile für die vollständige Fallstudie.",
+    col_pos: "Pos.", col_proj: "Projekt", col_stack: "Technik", col_res: "Ergebnis", col_case: "Fallstudie",
+    open_case: "Fallstudie", close: "Schließen",
+    c_problem: "Problem", c_approach: "Vorgehen", c_result: "Ergebnis", c_role: "Mein Beitrag",
+    code: "Code auf GitHub",
+    contact_lede: "Ich wohne in Würzburg und bin offen für einen Umzug innerhalb Deutschlands oder Europas. Am schnellsten erreichen Sie mich per E-Mail.",
+    c_email: "E-Mail", c_cv: "Lebenslauf", c_cv_link: "Als PDF herunterladen",
+    footer: "Stand 12/2026. Eine einzelne HTML-Datei auf GitHub Pages.",
+    suggestions: [
+      "Was hat er in Produktion gebracht?",
+      "Ist er für eine Vollzeitstelle verfügbar?",
+      "Spricht er Deutsch?",
+      "Worum geht es in seiner Masterarbeit?",
+      "Hat er Erfahrung in Bildverarbeitung?",
+      "Wie erreiche ich ihn?"
+    ]
+  }
+};
+
+const WORK = [
+  {
+    id: "bearings",
+    when: { en: "Since 04/2026", de: "Seit 04/2026" },
+    title: { en: "Student Research Assistant, AI and RAG engineering", de: "Wissenschaftliche Hilfskraft, KI- und RAG-Entwicklung" },
+    where: { en: "Bearings GmbH, THWS Mechanical Engineering, Schweinfurt", de: "Bearings GmbH, THWS Fakultät Maschinenbau, Schweinfurt" },
+    points: {
+      en: [
+        "Built and maintain BearingBot, a production RAG assistant in German and English that answers from hundreds of technical papers and from video.",
+        "Designed a two-stage video pipeline that fits video processing into limited GPU memory.",
+        "Made answers more trustworthy: images now come only from cited papers, and the model no longer invents ISO standard numbers.",
+        "Run the system on a Hetzner GPU server and in a Podman container on the shared university server."
+      ],
+      de: [
+        "Entwicklung und Betrieb von BearingBot, einem produktiven RAG-Assistenten auf Deutsch und Englisch, der aus Hunderten Fachartikeln und aus Videos antwortet.",
+        "Konzeption einer zweistufigen Video-Pipeline, mit der die Videoverarbeitung in begrenzten GPU-Speicher passt.",
+        "Verlässlichere Antworten: Bilder stammen nur noch aus zitierten Quellen, und das Modell erfindet keine ISO-Normnummern mehr.",
+        "Betrieb auf einem Hetzner-GPU-Server und als Podman-Container auf dem gemeinsamen Hochschulserver."
+      ]
+    },
+    stack: ["Qwen3", "ChromaDB", "FastAPI", "Streamlit", "Podman", "Linux GPU servers"],
+    bb: true
+  },
+  {
+    id: "pacewisdom",
+    when: { en: "2023–2024", de: "2023–2024" },
+    title: { en: "Python Full-Stack Developer, intern", de: "Python-Full-Stack-Entwickler, Praktikum" },
+    where: { en: "Pace Wisdom, Bengaluru, India", de: "Pace Wisdom, Bengaluru, Indien" },
+    points: {
+      en: [
+        "Built a Django e-learning portal for 50 users and cut page load times by 30% by rewriting slow SQL queries.",
+        "Built a Kanban task board with drag and drop, kept in sync with PostgreSQL in real time."
+      ],
+      de: [
+        "Django-E-Learning-Portal für 50 Nutzer entwickelt; Ladezeiten durch optimierte SQL-Abfragen um 30 % gesenkt.",
+        "Kanban-Board mit Drag-and-drop entwickelt, in Echtzeit mit PostgreSQL synchronisiert."
+      ]
+    },
+    stack: ["Python", "Django", "PostgreSQL", "JavaScript"]
+  },
+  {
+    id: "smartknowner",
+    when: { en: "2022", de: "2022" },
+    title: { en: "Artificial Intelligence intern", de: "Praktikum Künstliche Intelligenz" },
+    where: { en: "Smart Knowner, Bengaluru, India", de: "Smart Knowner, Bengaluru, Indien" },
+    points: {
+      en: ["Trained a TensorFlow CNN for handwritten digits (90% accuracy) and a regression model whose feature engineering cut prediction error by 15%."],
+      de: ["TensorFlow-CNN für handschriftliche Ziffern trainiert (90 % Genauigkeit) und ein Regressionsmodell gebaut, dessen Feature Engineering den Vorhersagefehler um 15 % senkte."]
+    },
+    stack: ["TensorFlow", "Python"]
+  }
+];
+
+const STEPS = [
+  {
+    name: { en: "Sources", de: "Quellen" },
+    text: {
+      en: "Hundreds of technical papers as PDFs, plus technical videos, in German and English. This is everything BearingBot is allowed to answer from.",
+      de: "Hunderte Fachartikel als PDF sowie Fachvideos, auf Deutsch und Englisch. Nur daraus darf BearingBot antworten."
+    },
+    tools: ["PDF", "Video", "DE / EN"]
+  },
+  {
+    name: { en: "Ingest", de: "Einlesen" },
+    text: {
+      en: "Text, tables and images are extracted from each paper. Videos are transcribed on the CPU, so the live system keeps answering users while new videos come in. This is stage one of the two-stage video pipeline.",
+      de: "Aus jedem Artikel werden Text, Tabellen und Bilder extrahiert. Videos werden auf der CPU transkribiert, sodass das Live-System weiter Anfragen beantwortet, während neue Videos hinzukommen. Das ist Stufe eins der zweistufigen Video-Pipeline."
+    },
+    tools: ["Text and image extraction", "CPU transcription"]
+  },
+  {
+    name: { en: "Embed and index", de: "Indexieren" },
+    text: {
+      en: "Embeddings are computed on the GPU in a separate second stage, because the GPU does not have the memory to hold the embedding work and the live system at once. Everything is stored in ChromaDB.",
+      de: "Die Embeddings werden in einer separaten zweiten Stufe auf der GPU berechnet, weil der GPU-Speicher die Embedding-Berechnung und das Live-System nicht gleichzeitig fasst. Alles wird in ChromaDB gespeichert."
+    },
+    tools: ["GPU", "ChromaDB"]
+  },
+  {
+    name: { en: "Retrieve", de: "Abrufen" },
+    text: {
+      en: "For each question, the most relevant passages, tables and images are retrieved. Images are shown only if they come from a paper the answer actually cites. That rule fixed a bug where unrelated figures appeared in answers.",
+      de: "Zu jeder Frage werden die relevantesten Passagen, Tabellen und Bilder abgerufen. Bilder erscheinen nur, wenn sie aus einem tatsächlich zitierten Artikel stammen. Diese Regel behob einen Fehler, bei dem fremde Abbildungen in Antworten auftauchten."
+    },
+    tools: ["Vector search", "Citation-aware image filter"]
+  },
+  {
+    name: { en: "Generate", de: "Generieren" },
+    text: {
+      en: "A Qwen3 model writes the answer from the retrieved material. The system prompt enforces clear citations and table formatting, and stops the model from inventing ISO standard numbers that are not in the sources.",
+      de: "Ein Qwen3-Modell formuliert die Antwort aus dem abgerufenen Material. Der System-Prompt sorgt für klare Quellenangaben und Tabellenformate und verhindert, dass das Modell ISO-Normnummern erfindet, die nicht in den Quellen stehen."
+    },
+    tools: ["Qwen3", "System prompt"]
+  },
+  {
+    name: { en: "Serve", de: "Bereitstellen" },
+    text: {
+      en: "A FastAPI backend and a Streamlit interface, running on a Hetzner GPU server and as a Podman container on the shared university server. Answers link straight to the source PDF or video.",
+      de: "FastAPI-Backend und Streamlit-Oberfläche, betrieben auf einem Hetzner-GPU-Server und als Podman-Container auf dem gemeinsamen Hochschulserver. Antworten verlinken direkt auf das Quell-PDF oder -Video."
+    },
+    tools: ["FastAPI", "Streamlit", "Podman", "Hetzner"]
+  }
+];
+
+const THESIS = {
+  id: "thesis", pos: "D",
+  name: { en: "Agentic AI in Enterprise Environments", de: "Agentic AI in Enterprise Environments" },
+  full: "Agentic AI in Enterprise Environments: Architecting a Reliable, Private, and ERP-Agnostic LLM-RAG Framework for Question Answering over Business Data",
+  context: {
+    en: "Master's thesis, THWS Würzburg-Schweinfurt, Nov 2026 to May 2027. Supervised by Prof. Dr. Dr. h.c. Robert Grebner and Prof. Dr.-Ing. Stephan Sommer.",
+    de: "Masterarbeit, THWS Würzburg-Schweinfurt, Nov. 2026 bis Mai 2027. Betreut von Prof. Dr. Dr. h.c. Robert Grebner und Prof. Dr.-Ing. Stephan Sommer."
+  },
+  summary: {
+    en: "Companies keep their most useful numbers in ERP systems, but few can send that data to a cloud LLM. My thesis builds an agent that answers plain-language questions over ERP data with grounded, repeatable answers, using only self-hosted models. It is not tied to one ERP system, and is tested on Odoo and ERPNext against three baselines.",
+    de: "Unternehmen halten ihre wichtigsten Zahlen im ERP-System, können diese Daten aber selten an ein Cloud-LLM senden. Meine Masterarbeit entwickelt einen Agenten, der Fragen in natürlicher Sprache zu ERP-Daten belegt und reproduzierbar beantwortet, ausschließlich mit selbst gehosteten Modellen. Er ist an kein bestimmtes ERP-System gebunden und wird mit Odoo und ERPNext gegen drei Baselines evaluiert."
+  },
+  problem: {
+    en: "Business questions such as stock levels or open invoices are answered from ERP data, but cloud LLMs are often not an option for that data, and a model that guesses numbers is worse than no model.",
+    de: "Geschäftsfragen wie Lagerbestände oder offene Rechnungen werden aus ERP-Daten beantwortet. Cloud-LLMs kommen für diese Daten oft nicht infrage, und ein Modell, das Zahlen rät, ist schlimmer als gar keins."
+  },
+  approach: {
+    en: "An LLM agent retrieves the ERP records that a question needs and answers only from them, with deterministic output as a design requirement. Models are self-hosted on the THWS GPU cluster, so no business data leaves the organisation, and the design keeps the agent independent of any single ERP system.",
+    de: "Ein LLM-Agent ruft die ERP-Datensätze ab, die eine Frage erfordert, und antwortet ausschließlich daraus; deterministische Ausgaben sind eine Designanforderung. Die Modelle laufen selbst gehostet auf dem GPU-Cluster der THWS, sodass keine Geschäftsdaten die Organisation verlassen, und das Design hält den Agenten unabhängig von einem bestimmten ERP-System."
+  },
+  result: {
+    en: "In progress. In December 2026 the supervisors confirmed good progress and approved a third baseline (a re-implementation of Ruiz Gómez et al., 2025) and a cross-version test on Odoo 17 in the THWS ERP Lab.",
+    de: "In Arbeit. Im Dezember 2026 haben die Betreuer einen guten Fortschritt bestätigt und eine dritte Baseline (eine Reimplementierung von Ruiz Gómez et al., 2025) sowie einen versionsübergreifenden Test mit Odoo 17 im ERP-Labor der THWS freigegeben."
+  },
+  role: { en: "Sole author of the thesis and the system.", de: "Alleiniger Autor der Arbeit und des Systems." },
+  flow: { en: ["Question", "Retrieve ERP data", "Self-hosted LLM", "Grounded answer"], de: ["Frage", "ERP-Daten abrufen", "Lokales LLM", "Belegte Antwort"] },
+  stack: ["LLM agents", "RAG", "Odoo", "ERPNext", "THWS GPU cluster"]
+};
+
+const PROJECTS = [
+  {
+    id: "ai4optics", name: { en: "AI4Optics", de: "AI4Optics" },
+    sub: { en: "Research assistant for optical measurement, 2026", de: "Forschungsassistent für optische Messtechnik, 2026" },
+    stack: ["Ollama", "ChromaDB", "PyMuPDF"],
+    res: { en: "Unsupported claims removed automatically; re-ingestion failures cut from 10 to 0", de: "Unbelegte Aussagen werden automatisch entfernt; Fehler bei der Neuindizierung von 10 auf 0" },
+    problem: {
+      en: "A collection of 80 IMEKO papers on optics and vibration measurement is hard to search, and a plain chatbot over it can state things the papers never say.",
+      de: "Eine Sammlung von 80 IMEKO-Fachartikeln zu Optik und Schwingungsmessung ist schwer zu durchsuchen, und ein einfacher Chatbot darüber kann Dinge behaupten, die nicht in den Artikeln stehen."
+    },
+    approach: {
+      en: "A self-hosted RAG assistant: papers are parsed with PyMuPDF, indexed in ChromaDB and answered by a local model through Ollama. A second LLM step checks each claim against the passage it cites and removes claims the source does not support.",
+      de: "Ein selbst gehosteter RAG-Assistent: Die Artikel werden mit PyMuPDF eingelesen, in ChromaDB indexiert und von einem lokalen Modell über Ollama beantwortet. Ein zweiter LLM-Schritt prüft jede Aussage gegen die zitierte Passage und entfernt Aussagen, die die Quelle nicht stützt."
+    },
+    result: {
+      en: "Answers keep only claims their sources support. Tracing a GPU memory leak (a new embedding model was loaded on every upload until the 20 GB card ran out) took a full re-ingestion run from 10 failures to zero.",
+      de: "Antworten enthalten nur Aussagen, die ihre Quellen stützen. Die Behebung eines GPU-Speicherlecks (bei jedem Upload wurde ein neues Embedding-Modell geladen, bis die 20-GB-Karte voll war) senkte die Fehler einer vollständigen Neuindizierung von 10 auf null."
+    },
+    role: { en: "Built the system and found and fixed the memory leak.", de: "System gebaut sowie das Speicherleck gefunden und behoben." },
+    flow: { en: ["80 papers", "Parse", "Index", "Local LLM", "Faithfulness check", "Answer"], de: ["80 Artikel", "Einlesen", "Indexieren", "Lokales LLM", "Belegprüfung", "Antwort"] }
+  },
+  {
+    id: "skybrief", name: { en: "SKYBRIEF", de: "SKYBRIEF" },
+    sub: { en: "Weather briefings for pilots, Master's project, 2025–2026", de: "Wetterbriefings für Piloten, Masterprojekt, 2025–2026" },
+    stack: ["PyTorch", "Neural ODE", "GRU", "ERA5"],
+    res: { en: "1.72 °C temperature error along flight routes, ahead of SVGP and barycentric baselines", de: "1,72 °C Temperaturfehler entlang von Flugrouten, besser als SVGP- und baryzentrische Baselines" },
+    problem: {
+      en: "Pilots need the weather along their whole route, but observations come from scattered airfields at irregular times.",
+      de: "Piloten brauchen das Wetter entlang der gesamten Route, die Beobachtungen stammen aber von verstreuten Flugplätzen zu unregelmäßigen Zeiten."
+    },
+    approach: {
+      en: "A 4D pipeline combines surface reports from 231 aerodromes with ERA5 atmospheric profiles up to 38,000 ft. A latent neural ODE with a GRU encoder learns continuous weather states from the irregular samples.",
+      de: "Eine 4D-Pipeline kombiniert Bodenmeldungen von 231 Flugplätzen mit ERA5-Atmosphärenprofilen bis 38.000 ft. Eine latente Neural ODE mit GRU-Encoder lernt kontinuierliche Wetterzustände aus den unregelmäßigen Messungen."
+    },
+    result: {
+      en: "1.72 °C temperature error along flight routes, better than the SVGP and barycentric baselines.",
+      de: "1,72 °C Temperaturfehler entlang von Flugrouten, besser als die SVGP- und baryzentrischen Baselines."
+    },
+    role: { en: "Master's project at THWS.", de: "Masterprojekt an der THWS." },
+    flow: { en: ["231 aerodromes + ERA5", "4D fusion", "GRU encoder", "Latent ODE", "Route forecast"], de: ["231 Flugplätze + ERA5", "4D-Fusion", "GRU-Encoder", "Latente ODE", "Routenprognose"] }
+  },
+  {
+    id: "dermo", name: { en: "Dermo AI", de: "Dermo AI" },
+    sub: { en: "Multimodal dermatology assistant, 2025–2026", de: "Multimodaler Dermatologie-Assistent, 2025–2026" },
+    stack: ["Qwen2 1.5B", "Whisper", "BLIP"],
+    res: { en: "Speech, text and photo turned into a structured summary in under 5 s", de: "Sprache, Text und Foto in unter 5 s zu einer strukturierten Zusammenfassung" },
+    problem: {
+      en: "A patient's symptoms arrive as speech, text and photos, which a doctor then has to piece together.",
+      de: "Die Symptome eines Patienten kommen als Sprache, Text und Fotos an, die ein Arzt anschließend zusammensetzen muss."
+    },
+    approach: {
+      en: "Whisper transcribes the speech, BLIP describes the photo, and a Qwen2 1.5B model combines all three into one structured summary.",
+      de: "Whisper transkribiert die Sprache, BLIP beschreibt das Foto, und ein Qwen2-1.5B-Modell fasst alles zu einer strukturierten Zusammenfassung zusammen."
+    },
+    result: { en: "Structured medical summaries in under five seconds.", de: "Strukturierte medizinische Zusammenfassungen in unter fünf Sekunden." },
+    role: { en: "Course project at THWS.", de: "Kursprojekt an der THWS." },
+    flow: { en: ["Speech, text, photo", "Whisper and BLIP", "Qwen2", "Summary"], de: ["Sprache, Text, Foto", "Whisper und BLIP", "Qwen2", "Zusammenfassung"] }
+  },
+  {
+    id: "caritas", name: { en: "AI Service Navigator", de: "AI Service Navigator" },
+    sub: { en: "Voice assistant for Caritas Würzburg, hackathon, 2026", de: "Sprachassistent für die Caritas Würzburg, Hackathon, 2026" },
+    stack: ["FastAPI", "faster-whisper", "Piper"],
+    res: { en: "Voice in, spoken answer out, using only open models", de: "Sprache rein, gesprochene Antwort raus, nur mit offenen Modellen" },
+    problem: {
+      en: "People looking for help from Caritas Würzburg often don't know which of its many services they need, and not everyone can find their way through a website.",
+      de: "Wer bei der Caritas Würzburg Hilfe sucht, weiß oft nicht, welches der vielen Angebote passt, und nicht jeder findet sich auf einer Website zurecht."
+    },
+    approach: {
+      en: "A voice assistant: speech is transcribed with faster-whisper, the request is matched to the right service, and the answer is spoken back with Piper. Built at the THWS Inclusive AI Hackathon.",
+      de: "Ein Sprachassistent: Sprache wird mit faster-whisper transkribiert, die Anfrage dem passenden Angebot zugeordnet und die Antwort mit Piper vorgelesen. Entstanden beim THWS Inclusive AI Hackathon."
+    },
+    result: { en: "A working voice pipeline on free, open models, so a charity could run it without licence costs.", de: "Eine funktionierende Sprach-Pipeline mit freien, offenen Modellen, die ein gemeinnütziger Träger ohne Lizenzkosten betreiben könnte." },
+    role: { en: "Owned the speech and API backend in FastAPI, in a team of seven.", de: "Verantwortlich für das Sprach- und API-Backend in FastAPI, im Siebener-Team." },
+    flow: { en: ["Speech", "faster-whisper", "Match service", "Piper voice", "Spoken answer"], de: ["Sprache", "faster-whisper", "Angebot zuordnen", "Piper-Stimme", "Gesprochene Antwort"] }
+  },
+  {
+    id: "vision", name: { en: "Vision on drones and small devices", de: "Bildverarbeitung auf Drohnen und Kleingeräten" },
+    sub: { en: "Two computer vision projects, 2025", de: "Zwei Bildverarbeitungsprojekte, 2025" },
+    stack: ["PyTorch", "MobileNet", "Triplet loss", "INT8", "Grad-CAM"],
+    res: { en: "92% precision on thermal video; models 4× smaller at 95% accuracy", de: "92 % Präzision auf Wärmebildvideo; Modelle 4× kleiner bei 95 % Genauigkeit" },
+    problem: {
+      en: "Drones and medical devices have little compute, but still need vision models that are reliable and explainable.",
+      de: "Drohnen und medizinische Geräte haben wenig Rechenleistung, brauchen aber trotzdem verlässliche und erklärbare Bildmodelle."
+    },
+    approach: {
+      en: "Thermal drone video processed at over 30 frames per second, using metric learning with triplet loss to flag objects the model has never seen. Separately, medical image classifiers (MobileNet, CNN) pruned and INT8-quantised, with Grad-CAM heatmaps that show what the model looked at.",
+      de: "Wärmebildvideos von Drohnen mit über 30 Bildern pro Sekunde, mit Metric Learning und Triplet Loss, um unbekannte Objekte zu erkennen. Außerdem medizinische Bildklassifikatoren (MobileNet, CNN), mit Pruning und INT8-Quantisierung verkleinert und mit Grad-CAM-Heatmaps erklärbar gemacht."
+    },
+    result: { en: "92% precision in low visibility on thermal video; medical models shrunk from about 16 MB to 4 MB at 95% accuracy.", de: "92 % Präzision bei schlechter Sicht auf Wärmebildvideo; medizinische Modelle von etwa 16 MB auf 4 MB verkleinert, bei 95 % Genauigkeit." },
+    role: { en: "Course projects at THWS.", de: "Kursprojekte an der THWS." },
+    flow: { en: ["Thermal frames", "Embedding network", "Triplet distance", "Unknown-object flag"], de: ["Wärmebilder", "Embedding-Netz", "Triplet-Abstand", "Unbekanntes Objekt"] }
+  },
+  {
+    id: "plantnet", name: { en: "PlantNet", de: "PlantNet" },
+    sub: { en: "Deep learning course project, 2026", de: "Deep-Learning-Kursprojekt, 2026" },
+    stack: ["PyTorch"],
+    res: { en: "94,616 parameters, ahead of ResNet18 on several datasets", de: "94.616 Parameter, besser als ResNet18 auf mehreren Datensätzen" },
+    problem: {
+      en: "An inherited ML codebase had bugs, and the task called for a small model that still performs.",
+      de: "Eine übernommene ML-Codebasis war fehlerhaft, und die Aufgabe verlangte ein kleines Modell, das trotzdem gut abschneidet."
+    },
+    approach: {
+      en: "Audited the code and fixed 15 bugs, added best-weight saving to the training loop, and designed PlantNet, a 94,616-parameter CNN.",
+      de: "Code geprüft und 15 Fehler behoben, das Speichern der besten Gewichte ergänzt und PlantNet entworfen, ein CNN mit 94.616 Parametern."
+    },
+    result: { en: "Outperformed ResNet18 on several datasets with a small fraction of its parameters.", de: "Übertraf ResNet18 auf mehreren Datensätzen mit einem Bruchteil der Parameter." },
+    role: { en: "Two of the tasks in a two-person team.", de: "Zwei der Aufgaben in einem Zweierteam." },
+    flow: { en: ["Audit code", "Fix 15 bugs", "Design PlantNet", "Compare with ResNet18"], de: ["Code prüfen", "15 Fehler beheben", "PlantNet entwerfen", "Vergleich mit ResNet18"] },
+    link: "https://github.com/deekshithj1021/IDL26_Deekshith_Jagadeesh"
+  },
+  {
+    id: "parkguard", name: { en: "ParkGuard", de: "ParkGuard" },
+    sub: { en: "Bachelor's project, published in IRJET, 2023–2024", de: "Bachelorprojekt, veröffentlicht in IRJET, 2023–2024" },
+    stack: ["Python", "OCR", "Android", "PostgreSQL"],
+    res: { en: "95% plate-reading accuracy, logged in under 1 s", de: "95 % Genauigkeit beim Kennzeichenlesen, Protokoll in unter 1 s" },
+    problem: { en: "Illegal parking is still checked and logged by hand.", de: "Falschparken wird noch von Hand kontrolliert und protokolliert." },
+    approach: {
+      en: "An Android app photographs the vehicle, reads the licence plate with OCR and writes the record to PostgreSQL.",
+      de: "Eine Android-App fotografiert das Fahrzeug, liest das Kennzeichen per OCR und speichert den Eintrag in PostgreSQL."
+    },
+    result: {
+      en: "95% accuracy across lighting conditions, records logged in under a second. Published as “Empowering Urban Mobility: Smart Notification System for Illegal Parking Enforcement”, IRJET Vol. 11, Issue 05, May 2024.",
+      de: "95 % Genauigkeit bei unterschiedlichen Lichtverhältnissen, Einträge in unter einer Sekunde. Veröffentlicht als „Empowering Urban Mobility: Smart Notification System for Illegal Parking Enforcement“, IRJET Bd. 11, Heft 05, Mai 2024."
+    },
+    role: { en: "Bachelor's project.", de: "Bachelorprojekt." },
+    flow: { en: ["Photo", "OCR", "Plate number", "Database record"], de: ["Foto", "OCR", "Kennzeichen", "Datenbankeintrag"] }
+  }
+];
+
+const EDU = [
+  { id: "msc", when: "2025–2027", title: { en: "M.Sc. Artificial Intelligence", de: "M.Sc. Artificial Intelligence" }, where: { en: "Technische Hochschule Würzburg-Schweinfurt (THWS), Germany", de: "Technische Hochschule Würzburg-Schweinfurt (THWS)" } },
+  { id: "bsc", when: "2020–2024", title: { en: "Bachelor of Engineering, Computer Science", de: "Bachelor of Engineering, Informatik" }, where: { en: "Dr. Ambedkar Institute of Technology, Bengaluru, India", de: "Dr. Ambedkar Institute of Technology, Bengaluru, Indien" } },
+  { id: "paper", when: { en: "May 2024", de: "Mai 2024" }, title: { en: "Empowering Urban Mobility: Smart Notification System for Illegal Parking Enforcement", de: "Empowering Urban Mobility: Smart Notification System for Illegal Parking Enforcement" }, where: { en: "Publication in IRJET, Vol. 11, Issue 05. Based on my Bachelor's project ParkGuard.", de: "Veröffentlichung in IRJET, Bd. 11, Heft 05. Basiert auf meinem Bachelorprojekt ParkGuard." }, caseId: "parkguard" }
+];
+
+const SKILLS = [
+  { k: { en: "LLMs and RAG", de: "LLMs und RAG" }, v: { en: "Agentic LLM systems, retrieval, prompt design, citation checking, Ollama, Qwen, embeddings, ChromaDB", de: "Agentische LLM-Systeme, Retrieval, Prompt-Design, Quellenprüfung, Ollama, Qwen, Embeddings, ChromaDB" } },
+  { k: { en: "Machine learning", de: "Machine Learning" }, v: { en: "PyTorch, TensorFlow, scikit-learn, CNNs, neural ODEs, VAEs, quantisation, Whisper, BLIP", de: "PyTorch, TensorFlow, scikit-learn, CNNs, Neural ODEs, VAEs, Quantisierung, Whisper, BLIP" } },
+  { k: { en: "Software", de: "Softwareentwicklung" }, v: { en: "Python, FastAPI, Flask, Django, REST APIs, PostgreSQL, MySQL, Streamlit, TypeScript, React, Java", de: "Python, FastAPI, Flask, Django, REST-APIs, PostgreSQL, MySQL, Streamlit, TypeScript, React, Java" } },
+  { k: { en: "Operations", de: "Betrieb" }, v: { en: "Docker, Podman, Linux, GPU servers, HPC cluster, Git", de: "Docker, Podman, Linux, GPU-Server, HPC-Cluster, Git" } },
+  { k: { en: "Languages", de: "Sprachen" }, v: { en: "English C1 (IELTS), German B1", de: "Englisch C1 (IELTS), Deutsch B1" } }
+];
+
+/* The assistant's knowledge: short passages, each tied to the part of the page it comes from.
+   ref: an element id, "case:<project id>" or "step:<stage number>". */
+const KB = [
+  { ref: "bearings", title: { en: "Overview", de: "Überblick" },
+    kw: "who is he about overview profile summary introduce what does do build engineer wer ist über profil zusammenfassung macht",
+    en: "Deekshith Jagadeesh is an AI engineer who builds LLM systems that answer from real documents and cite their sources. He built and runs BearingBot, a production RAG assistant at Bearings GmbH, and is writing his Master's thesis on reliable, private LLM agents over ERP data.",
+    de: "Deekshith Jagadeesh ist KI-Ingenieur und entwickelt LLM-Systeme, die aus echten Dokumenten antworten und ihre Quellen nennen. Er hat BearingBot gebaut und betreibt es, einen produktiven RAG-Assistenten bei der Bearings GmbH, und schreibt seine Masterarbeit über verlässliche, datenschutzfreundliche LLM-Agenten für ERP-Daten." },
+  { ref: "step:1", title: { en: "BearingBot", de: "BearingBot" },
+    kw: "production deployed live real users rag retrieval chatbot assistant bearingbot shipped industry produktion produktiv einsatz gebracht",
+    en: "BearingBot is a production RAG assistant at Bearings GmbH. It answers engineers' questions from hundreds of technical papers and from video, in German and English, and cites the sources it used.",
+    de: "BearingBot ist ein produktiver RAG-Assistent bei der Bearings GmbH. Er beantwortet Fragen von Ingenieuren aus Hunderten Fachartikeln und aus Videos, auf Deutsch und Englisch, und nennt die verwendeten Quellen." },
+  { ref: "step:3", title: { en: "BearingBot: two-stage video pipeline", de: "BearingBot: zweistufige Video-Pipeline" },
+    kw: "video gpu memory vram pipeline ingestion transcription optimisation optimization constraint resources speicher",
+    en: "To fit video into limited GPU memory, he designed a two-stage pipeline: videos are transcribed on the CPU while the live system keeps running, and embeddings are computed on the GPU in a separate run.",
+    de: "Damit Videos in den begrenzten GPU-Speicher passen, hat er eine zweistufige Pipeline entworfen: Videos werden auf der CPU transkribiert, während das Live-System weiterläuft, und die Embeddings werden anschließend in einem separaten Lauf auf der GPU berechnet." },
+  { ref: "step:5", title: { en: "BearingBot: reliable answers", de: "BearingBot: verlässliche Antworten" },
+    kw: "hallucination hallucinations reliable reliability trust accuracy citation citations grounding grounded iso prompt faithful halluzination verlässlich vertrauen quellen",
+    en: "He made BearingBot's answers more trustworthy: images now appear only if they come from a cited paper, and the system prompt stops the model from inventing ISO standard numbers.",
+    de: "Er hat die Antworten von BearingBot verlässlicher gemacht: Bilder erscheinen nur noch, wenn sie aus einer zitierten Quelle stammen, und der System-Prompt verhindert, dass das Modell ISO-Normnummern erfindet." },
+  { ref: "step:6", title: { en: "BearingBot: deployment", de: "BearingBot: Betrieb" },
+    kw: "deploy deployment server docker podman container linux ops mlops hosting infrastructure fastapi streamlit backend betrieb bereitstellung",
+    en: "BearingBot runs on a Hetzner GPU server and as a Podman container on the shared university server, with a FastAPI backend and a Streamlit interface.",
+    de: "BearingBot läuft auf einem Hetzner-GPU-Server und als Podman-Container auf dem gemeinsamen Hochschulserver, mit einem FastAPI-Backend und einer Streamlit-Oberfläche." },
+  { ref: "case:thesis", title: { en: "Master's thesis", de: "Masterarbeit" },
+    kw: "thesis master erp odoo erpnext sap business data enterprise agent agentic private privacy masterarbeit unternehmen geschäftsdaten worum",
+    en: "His Master's thesis builds an LLM agent that answers plain-language questions over ERP business data with grounded, repeatable answers, using only self-hosted models. It is not tied to one ERP system and is tested on Odoo and ERPNext.",
+    de: "Seine Masterarbeit entwickelt einen LLM-Agenten, der Fragen in natürlicher Sprache zu ERP-Daten belegt und reproduzierbar beantwortet, ausschließlich mit selbst gehosteten Modellen. Der Agent ist an kein ERP-System gebunden und wird mit Odoo und ERPNext getestet." },
+  { ref: "case:thesis", title: { en: "Thesis status", de: "Stand der Masterarbeit" },
+    kw: "supervisor supervisors status progress timeline finish deadline betreuer stand fortschritt",
+    en: "The thesis runs from November 2026 to May 2027 at THWS, supervised by Prof. Robert Grebner and Prof. Stephan Sommer. In December 2026 the supervisors confirmed good progress.",
+    de: "Die Masterarbeit läuft von November 2026 bis Mai 2027 an der THWS, betreut von Prof. Robert Grebner und Prof. Stephan Sommer. Im Dezember 2026 haben die Betreuer einen guten Fortschritt bestätigt." },
+  { ref: "contact", title: { en: "Availability", de: "Verfügbarkeit" },
+    kw: "available availability start starting date full fulltime full-time job jobs hire hiring role position open opportunity graduate graduation europe verfügbar verfuegbar vollzeit vollzeitstelle stelle einstieg wann ab job",
+    en: "He graduates with an M.Sc. in Artificial Intelligence in 2027 and is looking for a full-time role in Applied AI, LLM or ML engineering from " + AVAILABLE.en + ", in Germany or elsewhere in Europe.",
+    de: "Er schließt 2027 seinen M.Sc. in Artificial Intelligence ab und sucht ab " + AVAILABLE.de + " eine Vollzeitstelle in Applied AI, LLM- oder ML-Engineering, in Deutschland oder anderswo in Europa." },
+  { ref: "skills", title: { en: "Languages", de: "Sprachen" },
+    kw: "german deutsch english englisch language languages speak speaks fluent sprache sprachen spricht sprechen ielts",
+    en: "He speaks English at C1 level (IELTS) and German at B1, and is actively improving his German.",
+    de: "Er spricht Englisch auf C1-Niveau (IELTS) und Deutsch auf B1-Niveau und baut seine Deutschkenntnisse aktiv aus." },
+  { ref: "contact", title: { en: "Contact", de: "Kontakt" },
+    kw: "contact email mail reach call phone linkedin github message write kontakt erreichen erreiche schreiben anrufen",
+    en: "The fastest way to reach him is email: deekshith.jagadeesh.ai@gmail.com. His code is on GitHub at github.com/deekshithj1021.",
+    de: "Am schnellsten erreichen Sie ihn per E-Mail: deekshith.jagadeesh.ai@gmail.com. Seinen Code finden Sie auf GitHub unter github.com/deekshithj1021." },
+  { ref: "contact", title: { en: "Location", de: "Standort" },
+    kw: "where location based live lives city relocate relocation move remote wohnort standort wohnt umzug umziehen",
+    en: "He lives in Würzburg, Germany, and is open to relocating within Germany or Europe.",
+    de: "Er wohnt in Würzburg und ist offen für einen Umzug innerhalb Deutschlands oder Europas." },
+  { ref: "case:ai4optics", title: { en: "AI4Optics", de: "AI4Optics" },
+    kw: "ai4optics optics imeko faithfulness hallucination citation self-hosted local ollama research papers",
+    en: "AI4Optics is a self-hosted RAG assistant over 80 IMEKO papers on optics and vibration measurement. A second LLM step checks each claim against its cited source and removes unsupported claims.",
+    de: "AI4Optics ist ein selbst gehosteter RAG-Assistent über 80 IMEKO-Fachartikel zu Optik und Schwingungsmessung. Ein zweiter LLM-Schritt prüft jede Aussage gegen die zitierte Quelle und entfernt nicht belegte Aussagen." },
+  { ref: "case:ai4optics", title: { en: "AI4Optics: debugging", de: "AI4Optics: Fehlersuche" },
+    kw: "debugging debug bug bugs memory leak problem solving fix challenge difficult hardest fehler fehlersuche problemlösung",
+    en: "In AI4Optics he traced a GPU memory leak to an embedding model being reloaded on every upload; fixing it took a full re-ingestion run from 10 failures to zero.",
+    de: "Bei AI4Optics hat er ein GPU-Speicherleck darauf zurückgeführt, dass das Embedding-Modell bei jedem Upload neu geladen wurde. Nach der Korrektur lief eine vollständige Neuindizierung mit null statt zehn Fehlern." },
+  { ref: "case:skybrief", title: { en: "SKYBRIEF", de: "SKYBRIEF" },
+    kw: "weather time series timeseries forecasting forecast neural ode research aviation pilots spatiotemporal deep learning wetter prognose zeitreihen",
+    en: "SKYBRIEF, his Master's project, predicts weather along flight routes. A latent neural ODE with a GRU encoder, trained on 231 aerodromes and ERA5 data, reaches 1.72 °C temperature error and beats SVGP and barycentric baselines.",
+    de: "SKYBRIEF, sein Masterprojekt, sagt das Wetter entlang von Flugrouten vorher. Eine latente Neural ODE mit GRU-Encoder, trainiert mit Daten von 231 Flugplätzen und ERA5, erreicht 1,72 °C Temperaturfehler und schlägt SVGP- und baryzentrische Baselines." },
+  { ref: "case:dermo", title: { en: "Dermo AI", de: "Dermo AI" },
+    kw: "multimodal speech image medical health healthcare whisper blip qwen audio dermatology medizin",
+    en: "Dermo AI is a multimodal assistant: Whisper transcribes speech, BLIP describes the photo, and a Qwen2 model turns everything into a structured medical summary in under five seconds.",
+    de: "Dermo AI ist ein multimodaler Assistent: Whisper transkribiert Sprache, BLIP beschreibt das Foto, und ein Qwen2-Modell erstellt daraus in unter fünf Sekunden eine strukturierte medizinische Zusammenfassung." },
+  { ref: "case:caritas", title: { en: "AI Service Navigator", de: "AI Service Navigator" },
+    kw: "voice speech hackathon team teamwork social caritas tts stt collaboration sprachassistent zusammenarbeit",
+    en: "At the THWS Inclusive AI Hackathon he built the speech and API backend of a voice assistant for Caritas Würzburg, with faster-whisper, Piper and FastAPI, in a team of seven.",
+    de: "Beim THWS Inclusive AI Hackathon hat er im Siebener-Team das Sprach- und API-Backend eines Sprachassistenten für die Caritas Würzburg gebaut, mit faster-whisper, Piper und FastAPI." },
+  { ref: "case:vision", title: { en: "Computer vision", de: "Bildverarbeitung" },
+    kw: "computer vision image images cnn detection object drone edge quantisation quantization pruning embedded automotive camera inspection defect thermal bildverarbeitung kamera erkennung",
+    en: "In computer vision he built thermal drone detection at over 30 frames per second with triplet-loss metric learning (92% precision in low visibility), and shrank medical image models four times through pruning and INT8 quantisation at 95% accuracy.",
+    de: "In der Bildverarbeitung hat er eine Wärmebild-Objekterkennung für Drohnen mit über 30 Bildern pro Sekunde und Metric Learning mit Triplet Loss gebaut (92 % Präzision bei schlechter Sicht) und medizinische Bildmodelle durch Pruning und INT8-Quantisierung bei 95 % Genauigkeit um das Vierfache verkleinert." },
+  { ref: "case:plantnet", title: { en: "PlantNet", de: "PlantNet" },
+    kw: "cnn architecture efficient small resnet classification pytorch bugs code quality model design",
+    en: "PlantNet is a CNN with under 95,000 parameters that outperformed ResNet18 on several datasets; he also fixed 15 bugs in the inherited training code.",
+    de: "PlantNet ist ein CNN mit weniger als 95.000 Parametern, das ResNet18 auf mehreren Datensätzen übertroffen hat; außerdem hat er 15 Fehler im übernommenen Trainingscode behoben." },
+  { ref: "case:parkguard", title: { en: "ParkGuard and publication", de: "ParkGuard und Veröffentlichung" },
+    kw: "publication publications paper published research ocr android bachelor journal veröffentlichung veröffentlicht",
+    en: "ParkGuard, his Bachelor's project, is an Android app that reads licence plates with OCR at 95% accuracy and logs violations in PostgreSQL. It was published in IRJET in May 2024.",
+    de: "ParkGuard, sein Bachelorprojekt, ist eine Android-App, die Kennzeichen per OCR mit 95 % Genauigkeit erkennt und Verstöße in PostgreSQL protokolliert. Das Projekt wurde im Mai 2024 in IRJET veröffentlicht." },
+  { ref: "pacewisdom", title: { en: "Pace Wisdom", de: "Pace Wisdom" },
+    kw: "fullstack full-stack web django frontend backend sql javascript software engineering experience internship work praktikum softwareentwicklung",
+    en: "As a full-stack intern at Pace Wisdom in Bengaluru (2023–2024), he built a Django e-learning portal, cut page load times by 30% through SQL optimisation, and built a real-time Kanban board on PostgreSQL.",
+    de: "Als Full-Stack-Praktikant bei Pace Wisdom in Bengaluru (2023–2024) hat er ein Django-E-Learning-Portal entwickelt, die Ladezeiten durch SQL-Optimierung um 30 % gesenkt und ein Echtzeit-Kanban-Board mit PostgreSQL gebaut." },
+  { ref: "smartknowner", title: { en: "Smart Knowner", de: "Smart Knowner" },
+    kw: "first early tensorflow internship 2022",
+    en: "His first AI internship, at Smart Knowner in 2022, covered a TensorFlow CNN for handwritten digits and a regression model.",
+    de: "Sein erstes KI-Praktikum absolvierte er 2022 bei Smart Knowner, mit einem TensorFlow-CNN für handschriftliche Ziffern und einem Regressionsmodell." },
+  { ref: "education", title: { en: "Education", de: "Ausbildung" },
+    kw: "education degree degrees study studies studied university college master bachelor msc qualification studium abschluss hochschule universität",
+    en: "He is completing an M.Sc. in Artificial Intelligence at THWS Würzburg-Schweinfurt (2025–2027) and holds a Bachelor of Engineering in Computer Science from Dr. Ambedkar Institute of Technology, Bengaluru (2020–2024).",
+    de: "Er studiert Artificial Intelligence (M.Sc.) an der THWS Würzburg-Schweinfurt (2025–2027) und hat einen Bachelor of Engineering in Informatik vom Dr. Ambedkar Institute of Technology, Bengaluru (2020–2024)." },
+  { ref: "skills", title: { en: "LLM skills", de: "LLM-Kenntnisse" },
+    kw: "skills llm llms genai generative prompt vector embedding embeddings chromadb ollama qwen tools stack technologies kenntnisse fähigkeiten",
+    en: "His LLM skills cover RAG pipelines, agentic LLM systems, prompt design, citation checking, Ollama, Qwen models, embeddings and ChromaDB.",
+    de: "Seine LLM-Kenntnisse umfassen RAG-Pipelines, agentische LLM-Systeme, Prompt-Design, Quellenprüfung, Ollama, Qwen-Modelle, Embeddings und ChromaDB." },
+  { ref: "skills", title: { en: "Machine learning skills", de: "ML-Kenntnisse" },
+    kw: "pytorch tensorflow sklearn scikit ml machine learning deep models training frameworks",
+    en: "In machine learning he works with PyTorch, TensorFlow and scikit-learn, including CNNs, neural ODEs, VAEs, quantisation, Whisper and BLIP.",
+    de: "Im Machine Learning arbeitet er mit PyTorch, TensorFlow und scikit-learn, darunter CNNs, Neural ODEs, VAEs, Quantisierung, Whisper und BLIP." },
+  { ref: "skills", title: { en: "Engineering skills", de: "Software-Kenntnisse" },
+    kw: "python api apis backend docker linux cloud sql typescript react java programming coding code developer",
+    en: "For engineering he uses Python, FastAPI, Flask, Django, PostgreSQL, Docker, Podman, Linux GPU servers and an HPC cluster, plus TypeScript, React and Java.",
+    de: "In der Softwareentwicklung nutzt er Python, FastAPI, Flask, Django, PostgreSQL, Docker, Podman, Linux-GPU-Server und einen HPC-Cluster sowie TypeScript, React und Java." },
+  { ref: "bearings", title: { en: "What sets his work apart", de: "Was seine Arbeit auszeichnet" },
+    kw: "why hire strength strengths unique different stand out best special warum einstellen stärken besonders",
+    en: "What sets his work apart is reliability: in BearingBot, AI4Optics and his thesis he builds systems that cite their sources and avoid unsupported claims, and he runs them himself on GPU servers.",
+    de: "Was seine Arbeit auszeichnet, ist Verlässlichkeit: Bei BearingBot, AI4Optics und in seiner Masterarbeit baut er Systeme, die ihre Quellen nennen und unbelegte Aussagen vermeiden, und er betreibt sie selbst auf GPU-Servern." }
+];
+
+/* =================================================================
+   Helpers and language
+   ================================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let lang = (function () {
+  try { const s = localStorage.getItem("lang"); if (s === "en" || s === "de") return s; } catch (e) {}
+  return (navigator.language || "en").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+})();
+const t = (k, l) => (STR[l || lang][k] !== undefined ? STR[l || lang][k] : STR.en[k]);
+const L = (o, l) => (o && typeof o === "object" && !Array.isArray(o) && "en" in o) ? (o[l || lang] !== undefined ? o[l || lang] : o.en) : o;
+const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+
+/* =================================================================
+   Rendering
+   ================================================================= */
+function renderStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+}
+
+function renderTitleBlock() {
+  $("#titleblock").innerHTML =
+    '<div class="tb-photo"><img src="photo.jpg" alt="Deekshith Jagadeesh"></div>' +
+    "<dl>" +
+      "<dt>" + t("tb_name") + "</dt><dd>Deekshith Jagadeesh</dd>" +
+      "<dt>" + t("tb_role") + "</dt><dd>" + esc(t("role")) + "</dd>" +
+      "<dt>" + t("tb_avail") + '</dt><dd class="hl">' + esc(t("tb_avail_v")) + "</dd>" +
+      "<dt>" + t("tb_base") + "</dt><dd>" + esc(t("tb_base_v")) + "</dd>" +
+      "<dt>" + t("tb_lang") + "</dt><dd>" + esc(t("tb_lang_v")) + "</dd>" +
+      "<dt>" + t("tb_degree") + "</dt><dd>" + esc(t("tb_degree_v")) + "</dd>" +
+      "<dt>" + t("tb_rev") + "</dt><dd>12/2026</dd>" +
+    "</dl>" +
+    '<div class="tb-foot"><a href="Deekshith_Jagadeesh_CV.pdf">' + t("tb_cv") + '</a><a href="mailto:deekshith.jagadeesh.ai@gmail.com">' + t("tb_mail") + "</a></div>";
+}
+
+function chips(list) { return '<ul class="chipset">' + list.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>"; }
+
+function renderWork() {
+  $("#workList").innerHTML = WORK.map(w =>
+    '<article class="entry" id="' + w.id + '">' +
+      '<div class="when">' + esc(L(w.when)) + "</div><div>" +
+        "<h3>" + esc(L(w.title)) + "</h3>" +
+        '<div class="where">' + esc(L(w.where)) + "</div>" +
+        '<ul class="pts">' + L(w.points).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" +
+        chips(w.stack) +
+        (w.bb ? '<a class="more" href="#bearingbot">' + t("see_bb") + "</a>" : "") +
+      "</div></article>"
+  ).join("");
+}
+
+let stepIdx = 0;
+function renderSteps() {
+  $("#steps").innerHTML = STEPS.map((s, i) =>
+    '<li><button type="button" class="step" data-step="' + i + '" aria-pressed="' + (i === stepIdx) + '">' +
+    '<span class="balloon">' + (i + 1) + '</span><span class="step-name">' + esc(L(s.name)) + "</span></button></li>"
+  ).join("");
+  const s = STEPS[stepIdx];
+  $("#stepDetail").innerHTML =
+    '<div class="sd-head"><span class="balloon big">' + (stepIdx + 1) + "</span><h3>" + esc(L(s.name)) + "</h3></div>" +
+    "<p>" + esc(L(s.text)) + "</p>" + chips(s.tools);
+  $("#stepPrev").disabled = stepIdx === 0;
+  $("#stepNext").disabled = stepIdx === STEPS.length - 1;
+  $("#stepCount").textContent = fmt(t("step_of"), { i: stepIdx + 1, n: STEPS.length });
+}
+function selectStep(i, focus) {
+  stepIdx = Math.max(0, Math.min(STEPS.length - 1, i));
+  renderSteps();
+  if (focus) { const b = document.querySelector('.step[data-step="' + stepIdx + '"]'); if (b) b.focus(); }
+}
+
+function renderThesis() {
+  $("#thesisBody").innerHTML =
+    '<article class="entry" id="thesis-entry"><div class="when">2026–2027</div><div>' +
+    "<h3>" + esc(THESIS.full) + "</h3>" +
+    '<div class="where">' + esc(L(THESIS.context)) + "</div>" +
+    '<p class="body">' + esc(L(THESIS.summary)) + "</p>" +
+    chips(THESIS.stack) +
+    '<button type="button" class="more-btn" data-case="thesis">' + t("open_case") + "</button>" +
+    "</div></article>";
+}
+
+function renderParts() {
+  $("#parts").innerHTML =
+    "<thead><tr><th>" + t("col_pos") + "</th><th>" + t("col_proj") + "</th><th>" + t("col_stack") + "</th><th>" + t("col_res") + '</th><th><span class="sr">' + t("col_case") + "</span></th></tr></thead>" +
+    "<tbody>" + PROJECTS.map((p, i) =>
+      '<tr data-case="' + p.id + '">' +
+        '<td class="pos"><span class="balloon">' + (i + 1) + "</span></td>" +
+        '<td><span class="pname">' + esc(L(p.name)) + '</span><span class="psub">' + esc(L(p.sub)) + "</span></td>" +
+        '<td class="stack">' + esc(p.stack.join(", ")) + "</td>" +
+        '<td class="res">' + esc(L(p.res)) + "</td>" +
+        '<td class="go"><button type="button" class="open" data-case="' + p.id + '">' + t("open_case") + "</button></td>" +
+      "</tr>"
+    ).join("") + "</tbody>";
+}
+
+function renderEdu() {
+  $("#eduList").innerHTML = EDU.map(e =>
+    '<article class="entry" id="' + e.id + '"><div class="when">' + esc(L(e.when)) + "</div><div>" +
+    "<h3>" + esc(L(e.title)) + '</h3><div class="where">' + esc(L(e.where)) + "</div>" +
+    (e.caseId ? '<button type="button" class="more-btn" data-case="' + e.caseId + '">' + t("open_case") + ": ParkGuard</button>" : "") +
+    "</div></article>"
+  ).join("");
+}
+
+function renderSkills() {
+  $("#skillTable").innerHTML = "<tbody>" + SKILLS.map(s => '<tr><th scope="row">' + esc(L(s.k)) + "</th><td>" + esc(L(s.v)) + "</td></tr>").join("") + "</tbody>";
+}
+
+function renderChips() {
+  $("#chips").innerHTML = t("suggestions").map((q, i) => '<button type="button" data-sug="' + i + '">' + esc(q) + "</button>").join("");
+}
+
+/* =================================================================
+   Case study dialog
+   ================================================================= */
+const dlg = $("#case");
+function openCase(id) {
+  const isThesis = id === "thesis";
+  const p = isThesis ? THESIS : PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  const pos = isThesis ? "D" : String(PROJECTS.indexOf(p) + 1);
+  const flow = L(p.flow).map(n => '<span class="node">' + esc(n) + "</span>").join('<span class="arw" aria-hidden="true"></span>');
+  dlg.innerHTML =
+    '<div class="case-head"><span class="balloon big">' + pos + "</span><div>" +
+      '<h2 id="case-title">' + esc(L(p.name)) + "</h2>" +
+      '<p class="case-meta">' + esc(isThesis ? L(p.context) : L(p.sub)) + "</p></div>" +
+      '<button type="button" class="x" data-close aria-label="' + t("close") + '">×</button></div>' +
+    '<div class="case-body">' +
+      '<div class="flow" role="img" aria-label="' + esc(L(p.flow).join(", ")) + '">' + flow + "</div>" +
+      '<div class="case-grid">' +
+        "<section><h3>" + t("c_problem") + "</h3><p>" + esc(L(p.problem)) + "</p></section>" +
+        "<section><h3>" + t("c_approach") + "</h3><p>" + esc(L(p.approach)) + "</p></section>" +
+        "<section><h3>" + t("c_result") + "</h3><p>" + esc(L(p.result)) + "</p></section>" +
+        "<section><h3>" + t("c_role") + "</h3><p>" + esc(L(p.role)) + "</p></section>" +
+      "</div>" +
+      '<div class="case-foot">' + chips(p.stack) + (p.link ? '<a href="' + p.link + '">' + t("code") + "</a>" : "") + "</div>" +
+    "</div>";
+  dlg.dataset.open = id;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+dlg.addEventListener("click", e => {
+  if (e.target.closest("[data-close]") || e.target === dlg) dlg.close();
+});
+dlg.addEventListener("close", () => { delete dlg.dataset.open; });
+
+/* =================================================================
+   Navigation to a cited source
+   ================================================================= */
+function flash(el) {
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+function goRef(ref) {
+  if (ref.indexOf("case:") === 0) { openCase(ref.slice(5)); return; }
+  if (ref.indexOf("step:") === 0) {
+    selectStep(parseInt(ref.slice(5), 10) - 1);
+    $("#bearingbot").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    flash($("#stepDetail"));
+    return;
+  }
+  const el = document.getElementById(ref);
+  if (!el) return;
+  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  flash(el.classList.contains("block") ? el.querySelector(".sec-body") : el);
+}
+
+/* =================================================================
+   The assistant: BM25 retrieval over KB, in the browser
+   ================================================================= */
+const STOP = new Set(("a an the is are was were be been being of in on at to for from with and or but what which who whom how does do did has have had he his him she her it its this that these those about can could would should will i me my you your we our they their there here as by any all some much many very just also into than then so if not no yes tell more please know there's whats built build builds building worked work works experience experienced erfahrung gemacht" +
+  " der die das ein eine einen einem einer eines und oder aber was wer wie hat haben ist sind war mit von zu zum zur im in am an auf fur fuer uber ueber er sein seine seinen seiner seinem ihm es den dem des kann konnen welche welcher welches gibt sie ich mir mich du bitte auch noch schon man etwas").split(/\s+/));
+const DE_HINT = new Set("der die das ein eine und oder was wer wie hat ist sind mit von zu im auf fur uber er sein seine seiner ihm den dem des kann gibt sie ich bitte spricht worum erreiche wann welche".split(" "));
+const EN_HINT = new Set("the is are what who how does do has have he his him with from about can tell which when where".split(" "));
+function norm(s) { return s.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function words(s) { return norm(s).split(/[^a-z0-9+#]+/).filter(w => w.length > 1); }
+function stem(w) { return w.length > 6 ? w.slice(0, 6) : w; }
+function tok(s) { return words(s).filter(w => !STOP.has(w)).map(stem); }
+
+const IDX = (function () {
+  const docs = KB.map(d => {
+    const kw = tok(d.kw);
+    return tok(d.en).concat(tok(d.de), tok(d.title.en), tok(d.title.de), kw, kw);
+  });
+  const N = docs.length, df = {};
+  docs.forEach(ts => new Set(ts).forEach(w => { df[w] = (df[w] || 0) + 1; }));
+  const tfs = docs.map(ts => { const m = {}; ts.forEach(w => { m[w] = (m[w] || 0) + 1; }); return m; });
+  const lens = docs.map(d => d.length);
+  const avg = lens.reduce((a, b) => a + b, 0) / N;
+  return { N, df, tfs, lens, avg };
+})();
+
+function search(q) {
+  const qt = Array.from(new Set(tok(q)));
+  const k1 = 1.2, b = 0.75;
+  return IDX.tfs.map((tf, i) => {
+    let s = 0;
+    qt.forEach(w => {
+      const f = tf[w]; if (!f) return;
+      const idf = Math.log(1 + (IDX.N - IDX.df[w] + 0.5) / (IDX.df[w] + 0.5));
+      s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * IDX.lens[i] / IDX.avg));
+    });
+    return { i, s };
+  }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+}
+
+function detectLang(q) {
+  if (/[äöüß]/i.test(q)) return "de";
+  const ws = words(q); let de = 0, en = 0;
+  ws.forEach(w => { if (DE_HINT.has(w)) de++; if (EN_HINT.has(w)) en++; });
+  return de > en ? "de" : en > de ? "en" : lang;
+}
+
+function pick(q) {
+  const t0 = performance.now();
+  const hits = search(q);
+  const ms = performance.now() - t0;
+  if (!hits.length || hits[0].s < 1.2) return { hits: [], ms };
+  const top = hits[0].s, out = [], seen = new Set();
+  for (const h of hits) {
+    if (out.length === 3 || h.s < top * 0.5) break;
+    const key = KB[h.i].en;
+    if (seen.has(key)) continue;
+    seen.add(key); out.push(h);
+  }
+  return { hits: out, ms };
+}
+
+function wrapWords(s) {
+  return s.split(/(\s+)/).map(p => (!p ? "" : /^\s+$/.test(p) ? p : '<span class="wd">' + esc(p) + "</span>")).join("");
+}
+
+let streamToken = 0, lastQ = null;
+function answer(q, opts) {
+  opts = opts || {};
+  q = q.trim(); if (!q) return;
+  lastQ = q;
+  const al = opts.lang || detectLang(q);
+  const r = pick(q);
+  let html = '<p class="ans-q">' + esc(t("you_asked", al)) + " " + esc(q) + "</p>";
+  if (!r.hits.length) {
+    html += '<div class="ans-text"><p>' + wrapWords(t("none", al)) + "</p></div>";
+  } else {
+    html += '<div class="ans-text"><p>' + r.hits.map((h, n) => {
+      const d = KB[h.i];
+      return wrapWords(d[al]) + '<button type="button" class="cite wd" data-ref="' + d.ref + '" aria-label="' + esc(t("source", al)) + " " + (n + 1) + '">' + (n + 1) + "</button>";
+    }).join(" ") + "</p></div>";
+    html += '<ol class="ans-src" aria-label="' + esc(t("sources", al)) + '">' + r.hits.map((h, n) => {
+      const d = KB[h.i];
+      return '<li class="wd"><span class="n">' + (n + 1) + '</span><button type="button" data-ref="' + d.ref + '">' + esc(L(d.title, al)) + "</button></li>";
+    }).join("") + "</ol>";
+  }
+  html += '<p class="ans-meta wd">' + esc(fmt(t("meta", al), { n: r.hits.length, total: KB.length, ms: r.ms.toFixed(1) })) + "</p>";
+  const box = $("#answer");
+  box.innerHTML = html;
+  const ws = Array.from(box.querySelectorAll(".wd"));
+  const my = ++streamToken;
+  if (reduced || opts.instant) { ws.forEach(w => w.classList.add("on")); return; }
+  let i = 0;
+  (function tick() {
+    if (my !== streamToken) return;
+    for (let k = 0; k < 3 && i < ws.length; k++, i++) ws[i].classList.add("on");
+    if (i < ws.length) setTimeout(tick, 24);
+  })();
+}
+
+/* =================================================================
+   Events
+   ================================================================= */
+$("#askForm").addEventListener("submit", e => { e.preventDefault(); answer($("#q").value); });
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-sug]"); if (!b) return;
+  const q = t("suggestions")[+b.dataset.sug];
+  $("#q").value = q; answer(q, { lang });
+});
+$("#answer").addEventListener("click", e => { const b = e.target.closest("[data-ref]"); if (b) goRef(b.dataset.ref); });
+
+$("#steps").addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) selectStep(+b.dataset.step); });
+$("#steps").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); selectStep(stepIdx + 1, true); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); selectStep(stepIdx - 1, true); }
+});
+$("#stepPrev").addEventListener("click", () => selectStep(stepIdx - 1));
+$("#stepNext").addEventListener("click", () => selectStep(stepIdx + 1));
+
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-case]");
+  if (c && !dlg.contains(c)) openCase(c.dataset.case);
+});
+
+document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+
+function setLang(l) {
+  if (l === lang) return;
+  lang = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  renderAll();
+  if (lastQ) {
+    const i = STR[l === "en" ? "de" : "en"].suggestions.indexOf(lastQ);
+    const q = i >= 0 ? STR[l].suggestions[i] : lastQ;
+    $("#q").value = i >= 0 ? q : $("#q").value;
+    answer(q, { lang: l, instant: true });
+  }
+  if (dlg.open && dlg.dataset.open) openCase(dlg.dataset.open);
+}
+
+function renderAll() {
+  renderStatic(); renderTitleBlock(); renderWork(); renderSteps(); renderThesis();
+  renderParts(); renderEdu(); renderSkills(); renderChips();
+}
+
+/* Highlight the current zone in the rail and the nav */
+(function () {
+  const ids = ["ask", "work", "bearingbot", "thesis", "projects", "education", "skills", "contact"];
+  const links = Array.from(document.querySelectorAll(".rail a, .nav a"));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+renderAll();
+/* Answer the first question on load, so visitors see the assistant work straight away. */
+setTimeout(() => { answer(t("suggestions")[0], { lang }); }, reduced ? 0 : 900);
+</script>
+</body>
+</html>
